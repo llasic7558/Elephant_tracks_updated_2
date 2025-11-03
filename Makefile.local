@@ -1,0 +1,29 @@
+# The lines below give variables that probably need customization to
+# the target system.  The easiest way to do that is to redefine them
+# in a Makefile.local file.
+#
+
+INSTALL_DIR = /Users/luka/Desktop/Honors_Thesis/elephantTracks
+
+ASMJAR = /Users/luka/Desktop/Honors_Thesis/asm-9.9.jar
+
+# Using JDK 16 (closest to JDK 17 available on system)
+JAVA_PATH = /Library/Java/JavaVirtualMachines/adoptopenjdk-16.jdk/Contents/Home
+
+# TBB installed via Homebrew
+TBB_PATH = /usr/local/opt/tbb
+
+#
+# The lines below give variables that may be customized if needed/desired
+#
+
+JAVAOPTS = -cp .:$(ASMJAR)
+
+# Updated for macOS (darwin instead of linux) and added TBB paths
+INCLUDES = -I$(JAVA_PATH)/include -I$(JAVA_PATH)/include/darwin -I./java_crw_demo -I./agent_util -I./GraphAlgorithms -I./RootEnumerator -I$(TBB_PATH)/include
+
+# Removed -Werror and added -fpermissive as per known issue, added TBB library path
+CXXFLAGS = $(INCLUDES) -O2 -fPIC -L./GraphAlgorithms -L./RootEnumerator -I./GraphAlgorithms -I./gzstream -L$(TBB_PATH)/lib -W -Wall -fpermissive
+CFLAGS = $(INCLUDES) -O2 -fPIC 
+
+javaclasses = ElephantTracks.class 'ElephantTracks$$1.class'
