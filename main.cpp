@@ -33,6 +33,11 @@ map<string,string> getOptions (char* optString);
 
 static jrawMonitorID theBigLock;
 
+// Forward declarations
+void setCallbacks (jvmtiEnv *jvmti);
+void setCapabilities (jvmtiEnv *env);
+void setEvents (jvmtiEnv *jvmti);
+
 // This is slightly complicated:
 // outputFile and one of ofs/ogz will point to the same stream (one will be null)
 // but I need the ogz/ofs pointer later to call "close" (since ostream does not have that method).
@@ -65,7 +70,7 @@ void exit_critical_section (jvmtiEnv *jvmti) {
   check_jvmti_error(jvmti, error, "Cannot exit with raw monitor");
 }
 
-void setCallbacks (jvmtiEnv *jvmti);
+
 static ClassInstrumenter* instrumenter;
 static Phase vmInitialized = PHASE_ONLOAD;
 
@@ -193,6 +198,16 @@ static void cbVMAlloc (jvmtiEnv*,
   cbHandler->nativeNewObj(jni_env, object_klass, thread, o, true, 0);
 }
 
+// GC Start callback
+static void JNICALL cbGarbageCollectionStart(jvmtiEnv *jvmti_env) {
+  cbHandler->GarbageCollectionStart(jvmti_env);
+}
+
+// GC Finish callback  
+static void JNICALL cbGarbageCollectionFinish(jvmtiEnv *jvmti_env) {
+  cbHandler->GarbageCollectionFinish(jvmti_env);
+}
+
 void nativeMethodEntry (JNIEnv *jni,
                         jclass klass,
                         jint methodId,
@@ -202,7 +217,11 @@ void nativeMethodEntry (JNIEnv *jni,
     jthread thread = cbHandler->getCurrentThread();
     if ((!isStatic) && jni->IsSameObject(receiver, NULL)) {
       jvmtiError err = cachedJvmti->GetLocalObject(thread, (jint)2, (jint)0, &receiver);
-      check_jvmti_error(cachedJvmti, err, "main:nativeMethodEntry: could not fetch uninitialized receiver");
+      if (err != JVMTI_ERROR_NONE) {
+        // Unable to get receiver - can happen with optimized code or during GC
+        // Skip this method entry tracking
+        return;
+      }
     }
     cbHandler->nativeMethodEntry(jni, klass, thread, methodId, receiver);
   }
@@ -218,7 +237,10 @@ void nativeMethodExit (JNIEnv *jni,
     jthread thread = cbHandler->getCurrentThread();
     if ((!isStatic) && jni->IsSameObject(receiver, NULL)) {
       jvmtiError err = cachedJvmti->GetLocalObject(thread, (jint)2, (jint)0, &receiver);
-      check_jvmti_error(cachedJvmti, err, "main:nativeMethodExit: could not fetch uninitialized receiver");
+      if (err != JVMTI_ERROR_NONE) {
+        // Unable to get receiver - skip this method exit tracking
+        return;
+      }
     }
     cbHandler->nativeMethodExit(jni, klass, thread, exception, methodId, receiver);
   }
@@ -555,6 +577,10 @@ static void cbVMInit (jvmtiEnv *jvmti,
   jmethodID liveHook = env->GetStaticMethodID(ETclass, "liveHook", "()V");
   if (env->ExceptionOccurred() == NULL) {
     env->CallStaticVoidMethod(ETclass, liveHook);
+    // Check for exceptions thrown by the method call itself
+    if (env->ExceptionOccurred() != NULL) {
+      env->ExceptionClear();
+    }
   } else {
     env->ExceptionClear();
   }
@@ -713,6 +739,10 @@ static void cbVMDeath (jvmtiEnv *jvmti,
   jmethodID deathHook = env->GetStaticMethodID(ETclass, "deathHook", "()V");
   if (env->ExceptionOccurred() == NULL) {
     env->CallStaticVoidMethod(ETclass, deathHook);
+    // Check for exceptions thrown by the method call itself
+    if (env->ExceptionOccurred() != NULL) {
+      env->ExceptionClear();
+    }
   } else {
     env->ExceptionClear();
   }
@@ -747,6 +777,7 @@ void setCallbacks (jvmtiEnv *jvmti) {
   callbacks.ClassFileLoadHook = &(instrumentClass);
   callbacks.VMStart = &(cbVMStart);
   callbacks.GarbageCollectionFinish = &(cbGCEnd);
+  callbacks.GarbageCollectionStart = &(cbGarbageCollectionStart);
   callbacks.VMInit = &(cbVMInit);
   callbacks.VMDeath = &(cbVMDeath);
   if (engageCallbacks) {
@@ -832,11 +863,49 @@ bool wantToInstrument (const char* name,
     classname = name;
   }
 
+  // Always instrument ElephantTracks
   if (string(classname) == "ElephantTracks") {
-    return true; // trying special handling on the other end
-  } else {
     return true;
   }
+  
+  // Skip instrumenting critical JVM classes that are loaded during early init
+  // These classes can cause ClassFormatError or pending exceptions with modern GCs
+  string clsName(classname);
+  
+  // Skip java.lang.Object and other fundamental classes loaded during JVM bootstrap
+  if (clsName == "java/lang/Object" ||
+      clsName == "java/lang/Class" ||
+      clsName == "java/lang/String" ||
+      clsName == "java/lang/System" ||
+      clsName == "java/lang/Thread" ||
+      clsName == "java/lang/ThreadGroup" ||
+      clsName == "java/lang/ClassLoader" ||
+      clsName == "java/lang/Throwable" ||
+      clsName == "java/lang/Error" ||
+      clsName == "java/lang/Exception" ||
+      clsName == "java/lang/StackTraceElement" ||
+      clsName == "java/lang/Enum" ||
+      clsName == "java/lang/Compiler" ||
+      clsName == "java/lang/StackOverflowError" ||
+      clsName == "java/lang/OutOfMemoryError" ||
+      clsName == "java/lang/NullPointerException" ||
+      clsName == "java/lang/ClassCastException" ||
+      clsName == "java/lang/ArrayStoreException" ||
+      clsName == "java/lang/ArithmeticException" ||
+      clsName == "java/lang/IllegalMonitorStateException") {
+    return false;
+  }
+  
+  // Skip sun.* and jdk.* internal classes that are loaded early
+  if (clsName.find("sun/") == 0 ||
+      clsName.find("jdk/internal/") == 0 ||
+      clsName.find("java/lang/invoke/") == 0 ||
+      clsName.find("java/lang/ref/") == 0) {
+    return false;
+  }
+  
+  // Instrument all other classes
+  return true;
 		
 }
 

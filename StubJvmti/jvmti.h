@@ -125,7 +125,7 @@ class Monitor {
     Mutex mutex;
     Lock* lock;
     vector<thread::id> waiting_threads;
-    map<thread::id, tbb::atomic<bool>*> notifications;
+    map<thread::id, std::atomic<bool>*> notifications;
     thread::id current_owner;
     bool owned;
 };

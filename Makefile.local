@@ -5,10 +5,15 @@
 
 INSTALL_DIR = /Users/luka/Desktop/Honors_Thesis/elephantTracks
 
+# ASM 9.9 - need all three jars for complete functionality
 ASMJAR = /Users/luka/Desktop/Honors_Thesis/asm-9.9.jar
+ASMCOMMONS = /Users/luka/Desktop/Honors_Thesis/asm-commons-9.9.jar
+ASMUTIL = /Users/luka/Desktop/Honors_Thesis/asm-util-9.9.jar
 
 # Using JDK 16 (closest to JDK 17 available on system)
 JAVA_PATH = /Library/Java/JavaVirtualMachines/adoptopenjdk-16.jdk/Contents/Home
+JAVAC = $(JAVA_PATH)/bin/javac
+JAVA = $(JAVA_PATH)/bin/java
 
 # TBB installed via Homebrew
 TBB_PATH = /usr/local/opt/tbb
@@ -17,7 +22,7 @@ TBB_PATH = /usr/local/opt/tbb
 # The lines below give variables that may be customized if needed/desired
 #
 
-JAVAOPTS = -cp .:$(ASMJAR)
+JAVAOPTS = -cp .:$(ASMJAR):$(ASMCOMMONS):$(ASMUTIL)
 
 # Updated for macOS (darwin instead of linux) and added TBB paths
 INCLUDES = -I$(JAVA_PATH)/include -I$(JAVA_PATH)/include/darwin -I./java_crw_demo -I./agent_util -I./GraphAlgorithms -I./RootEnumerator -I$(TBB_PATH)/include

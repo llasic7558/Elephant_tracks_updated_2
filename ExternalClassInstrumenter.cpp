@@ -195,31 +195,30 @@ void ExternalClassInstrumenter::instrumentClass (jvmtiEnv *jvmti,
     }
     case ClassInfo: {
       // class information, so that field info can be recorded
-      char *className;
+      char className[1024];
       int classId;
       int superId;
-      int result = sscanf((const char*)new_bytes, "C 0x%x %as 0x%x",
-                          &classId, &className, &superId);
+      int result = sscanf((const char*)new_bytes, "C 0x%x %s 0x%x",
+                          &classId, className, &superId);
       if (result != 3) {
         cerr << "Could not parse class information." << endl;
         exit(2);
       }
       // cerr << "Parsed class info: 0x" << hex << classId << " " << className << " 0x" << superId << endl;
       etcb->RecordClassInfo(classId, className, superId);
-      free(className);
       jvmti->Deallocate(new_bytes);
       break;
     }
     case FieldInfo: {
       // field description: a line of text preceded by a two byte count
-      char *instanceOrStatic;
-      char *fieldName;
-      char *className;
-      char *desc;
+      char instanceOrStatic[16];
+      char fieldName[1024];
+      char className[1024];
+      char desc[1024];
       int fieldId;
       int classId;
-      int result = sscanf((const char *)new_bytes, "F %as 0x%x %as 0x%x %as %as",
-                          &instanceOrStatic, &fieldId, &fieldName, &classId, &className, &desc);
+      int result = sscanf((const char *)new_bytes, "F %s 0x%x %s 0x%x %s %s",
+                          instanceOrStatic, &fieldId, fieldName, &classId, className, desc);
       if (result != 6) {
         cerr << "Could not parse field information." << endl;
         exit(2);
@@ -232,10 +231,6 @@ void ExternalClassInstrumenter::instrumentClass (jvmtiEnv *jvmti,
         //      << " 0x" << fieldId << " " << staticKind << " (" << desc << ")" << endl;
         etcb->RecordFieldInfo(classId, fieldName, fieldId, staticKind == 'S');
       }
-      free(instanceOrStatic);
-      free(fieldName);
-      free(className);
-      free(desc);
       jvmti->Deallocate(new_bytes);
       break;
     }

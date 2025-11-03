@@ -2,8 +2,9 @@ package classReWriter;
 
 import org.objectweb.asm.*;
 import java.util.*;
+import static org.objectweb.asm.Opcodes.ASM9;
 
-public class ETNativeWrapper extends ClassAdapter implements Opcodes {
+public class ETNativeWrapper extends ClassVisitor implements Opcodes {
 	
   private static final String lastClassName = "";  // useful in debugging
 
@@ -36,7 +37,7 @@ public class ETNativeWrapper extends ClassAdapter implements Opcodes {
   private final Map<String,Integer> methodMaxLocals;
 
   public ETNativeWrapper (ClassVisitor cv, Map<String,Integer> methodMaxLocals) {
-    super(cv);
+    super(ASM9, cv);
     this.methodMaxLocals = methodMaxLocals;
   }
 	

@@ -1,0 +1,1133 @@
+C 0x2 java/lang/Object
+C 0x1 ElephantTracks 0x2
+F S 0x1 PHASE_ONLOAD 0x1 ElephantTracks I
+F S 0x2 PHASE_START 0x1 ElephantTracks I
+F S 0x3 PHASE_LIVE 0x1 ElephantTracks I
+F S 0x4 PHASE_DEAD 0x1 ElephantTracks I
+F S 0x5 countCalls 0x1 ElephantTracks Z
+F S 0x6 engaged 0x1 ElephantTracks I
+F S 0x7 updateTest 0x1 ElephantTracks Ljava/lang/Object;
+F S 0x8 numPointerUpdated3 0x1 ElephantTracks J
+F S 0x9 numPointerUpdated2 0x1 ElephantTracks J
+F S 0xa numPointerUpdated3off 0x1 ElephantTracks J
+F S 0xb numReferentUpdated 0x1 ElephantTracks J
+F S 0xc numArrayStore 0x1 ElephantTracks J
+F S 0xd numUninitPutfield 0x1 ElephantTracks J
+F S 0xe numNewobj 0x1 ElephantTracks J
+F S 0xf numNewobj2 0x1 ElephantTracks J
+F S 0x10 numNewarray 0x1 ElephantTracks J
+F S 0x11 numMultiNewArray 0x1 ElephantTracks J
+F S 0x12 numMethodEntryStatic 0x1 ElephantTracks J
+F S 0x13 numMethodEntry 0x1 ElephantTracks J
+F S 0x14 numMethodExitStatic 0x1 ElephantTracks J
+F S 0x15 numMethodExit 0x1 ElephantTracks J
+F S 0x16 numMethodExceptionStatic 0x1 ElephantTracks J
+F S 0x17 numMethodException 0x1 ElephantTracks J
+F S 0x18 numExceptionThrow 0x1 ElephantTracks J
+F S 0x19 numExceptionThrowStatic 0x1 ElephantTracks J
+F S 0x1a numExceptionHandle 0x1 ElephantTracks J
+F S 0x1b numExceptionHandleStatic 0x1 ElephantTracks J
+F S 0x1c numStampThis 0x1 ElephantTracks J
+F S 0x1d numAAStoreEvent 0x1 ElephantTracks J
+F S 0x1e numCAStoreEvent 0x1 ElephantTracks J
+F S 0x1f numSAStoreEvent 0x1 ElephantTracks J
+F S 0x20 numIAStoreEvent 0x1 ElephantTracks J
+F S 0x21 numLAStoreEvent 0x1 ElephantTracks J
+F S 0x22 numFAStoreEvent 0x1 ElephantTracks J
+F S 0x23 numDAStoreEvent 0x1 ElephantTracks J
+F S 0x24 numCALoadEvent 0x1 ElephantTracks J
+F S 0x25 numSALoadEvent 0x1 ElephantTracks J
+F S 0x26 numIALoadEvent 0x1 ElephantTracks J
+F S 0x27 numLALoadEvent 0x1 ElephantTracks J
+F S 0x28 numFALoadEvent 0x1 ElephantTracks J
+F S 0x29 numDALoadEvent 0x1 ElephantTracks J
+F S 0x2a numVarEvent1 0x1 ElephantTracks J
+F S 0x2b numVarEvent2 0x1 ElephantTracks J
+F S 0x2c numVarEvent3 0x1 ElephantTracks J
+F S 0x2d numVarEvent4 0x1 ElephantTracks J
+F S 0x2e numVarEvent5 0x1 ElephantTracks J
+F S 0x2f numRecordStaticFieldBase 0x1 ElephantTracks J
+F S 0x30 numRecordStaticFieldOffset 0x1 ElephantTracks J
+F S 0x31 numRecordObjectFieldOffset 0x1 ElephantTracks J
+F S 0x32 numRecordArrayBaseOffset 0x1 ElephantTracks J
+F S 0x33 numRecordArrayIndexScale 0x1 ElephantTracks J
+F S 0x34 numDoSystemArraycopy 0x1 ElephantTracks J
+F S 0x35 numCounts 0x1 ElephantTracks J
+F S 0x36 numLongCounts 0x1 ElephantTracks J
+N 0x1 0x1 ElephantTracks <init> ()V I
+N 0x2 0x1 ElephantTracks getCountCalls ()Z SN
+N 0x3 0x1 ElephantTracks _pointerUpdated (Ljava/lang/Object;Ljava/lang/Object;I)V SN
+N 0x4 0x1 ElephantTracks pointerUpdated (Ljava/lang/Object;Ljava/lang/Object;I)V S
+N 0x5 0x1 ElephantTracks pointerUpdated (Ljava/lang/Object;I)V S
+N 0x6 0x1 ElephantTracks _pointerUpdated (Ljava/lang/Object;Ljava/lang/Object;J)V SN
+N 0x7 0x1 ElephantTracks pointerUpdated (Ljava/lang/Object;Ljava/lang/Object;J)V S
+N 0x8 0x1 ElephantTracks _referentUpdated (Ljava/lang/Object;Ljava/lang/Object;)V SN
+N 0x9 0x1 ElephantTracks referentUpdated (Ljava/lang/Object;Ljava/lang/Object;)V S
+N 0xa 0x1 ElephantTracks _arrayStore (Ljava/lang/Object;ILjava/lang/Object;)V SN
+N 0xb 0x1 ElephantTracks arrayStore (ILjava/lang/Object;Ljava/lang/Object;)V S
+N 0xc 0x1 ElephantTracks _uninitPutfield (Ljava/lang/Object;II)V SN
+N 0xd 0x1 ElephantTracks uninitPutfield (Ljava/lang/Object;II)V S
+N 0xe 0x1 ElephantTracks _newobj (Ljava/lang/Object;)V SN
+N 0xf 0x1 ElephantTracks newobj (Ljava/lang/Object;)V S
+N 0x10 0x1 ElephantTracks _newobj (Ljava/lang/String;II)V SN
+N 0x11 0x1 ElephantTracks newobj (Ljava/lang/String;II)V S
+N 0x12 0x1 ElephantTracks _newarray (Ljava/lang/Object;I)V SN
+N 0x13 0x1 ElephantTracks newarray (Ljava/lang/Object;I)V S
+N 0x14 0x1 ElephantTracks multiNewArray ([Ljava/lang/Object;II)V S
+N 0x15 0x1 ElephantTracks _methodEntry (ILjava/lang/Object;Z)V SN
+N 0x16 0x1 ElephantTracks methodEntryStatic (I)V S
+N 0x17 0x1 ElephantTracks methodEntry (ILjava/lang/Object;)V S
+N 0x18 0x1 ElephantTracks _methodExit (Ljava/lang/Object;ILjava/lang/Object;Z)V SN
+N 0x19 0x1 ElephantTracks methodExitStatic (I)V S
+N 0x1a 0x1 ElephantTracks methodExit (ILjava/lang/Object;)V S
+N 0x1b 0x1 ElephantTracks methodExceptionStatic (Ljava/lang/Object;I)V S
+N 0x1c 0x1 ElephantTracks methodException (Ljava/lang/Object;ILjava/lang/Object;)V S
+N 0x1d 0x1 ElephantTracks _exceptionThrow (Ljava/lang/Object;ILjava/lang/Object;Z)V SN
+N 0x1e 0x1 ElephantTracks exceptionThrow (Ljava/lang/Object;ILjava/lang/Object;)V S
+N 0x1f 0x1 ElephantTracks exceptionThrowStatic (Ljava/lang/Object;I)V S
+N 0x20 0x1 ElephantTracks _exceptionHandle (Ljava/lang/Object;ILjava/lang/Object;Z)V SN
+N 0x21 0x1 ElephantTracks exceptionHandle (Ljava/lang/Object;ILjava/lang/Object;)V S
+N 0x22 0x1 ElephantTracks exceptionHandleStatic (Ljava/lang/Object;I)V S
+N 0x23 0x1 ElephantTracks _stampThis (Ljava/lang/String;)V SN
+N 0x24 0x1 ElephantTracks stampThis (Ljava/lang/String;)V S
+N 0x25 0x1 ElephantTracks _varEvent (ILjava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V SN
+N 0x26 0x1 ElephantTracks AAStoreEvent ([Ljava/lang/Object;ILjava/lang/Object;)V S
+N 0x27 0x1 ElephantTracks CAStoreEvent ([CIC)V S
+N 0x28 0x1 ElephantTracks SAStoreEvent ([SII)V S
+N 0x29 0x1 ElephantTracks IAStoreEvent ([III)V S
+N 0x2a 0x1 ElephantTracks LAStoreEvent ([JIJ)V S
+N 0x2b 0x1 ElephantTracks FAStoreEvent ([FIF)V S
+N 0x2c 0x1 ElephantTracks DAStoreEvent ([DID)V S
+N 0x2d 0x1 ElephantTracks CALoadEvent ([CI)C S
+N 0x2e 0x1 ElephantTracks SALoadEvent ([SI)S S
+N 0x2f 0x1 ElephantTracks IALoadEvent ([II)I S
+N 0x30 0x1 ElephantTracks LALoadEvent ([JI)J S
+N 0x31 0x1 ElephantTracks FALoadEvent ([FI)F S
+N 0x32 0x1 ElephantTracks DALoadEvent ([DI)D S
+N 0x33 0x1 ElephantTracks varEvent1 (Ljava/lang/Object;)V S
+N 0x34 0x1 ElephantTracks varEvent2 (Ljava/lang/Object;Ljava/lang/Object;)V S
+N 0x35 0x1 ElephantTracks varEvent3 (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V S
+N 0x36 0x1 ElephantTracks varEvent4 (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V S
+N 0x37 0x1 ElephantTracks varEvent5 (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V S
+N 0x38 0x1 ElephantTracks _recordStaticFieldBase (Ljava/lang/Object;Ljava/lang/reflect/Field;)V SN
+N 0x39 0x1 ElephantTracks recordStaticFieldBase (Ljava/lang/Object;Ljava/lang/reflect/Field;)V S
+N 0x3a 0x1 ElephantTracks _recordStaticFieldOffset (JLjava/lang/reflect/Field;)V SN
+N 0x3b 0x1 ElephantTracks recordStaticFieldOffset (JLjava/lang/reflect/Field;)V S
+N 0x3c 0x1 ElephantTracks _recordObjectFieldOffset (JLjava/lang/reflect/Field;)V SN
+N 0x3d 0x1 ElephantTracks recordObjectFieldOffset (JLjava/lang/reflect/Field;)V S
+N 0x3e 0x1 ElephantTracks _recordArrayBaseOffset (ILjava/lang/Class;)V SN
+N 0x3f 0x1 ElephantTracks recordArrayBaseOffset (ILjava/lang/Class;)V S
+N 0x40 0x1 ElephantTracks _recordArrayIndexScale (ILjava/lang/Class;)V SN
+N 0x41 0x1 ElephantTracks recordArrayIndexScale (ILjava/lang/Class;)V S
+N 0x42 0x1 ElephantTracks _doSystemArraycopy (Ljava/lang/Object;ILjava/lang/Object;II)Z SN
+N 0x43 0x1 ElephantTracks doSystemArraycopy (Ljava/lang/Object;ILjava/lang/Object;II)V S
+N 0x44 0x1 ElephantTracks _counts (IIIII)V SN
+N 0x45 0x1 ElephantTracks counts (I)V S
+N 0x46 0x1 ElephantTracks longCounts (J)V S
+N 0x47 0x1 ElephantTracks liveHookStats ()V S
+N 0x48 0x1 ElephantTracks liveHook ()V S
+N 0x49 0x1 ElephantTracks <clinit> ()V S
+E 0x1 ElephantTracks
+C 0x10000000 java/lang/Object 0x0
+C 0x10000001 java/lang/System$2 0x10000000
+C 0x10000002 java/lang/ref/ReferenceQueue 0x10000000
+F S 0x10000003 NULL 0x10000002 java/lang/ref/ReferenceQueue Ljava/lang/ref/ReferenceQueue;
+F S 0x10000004 ENQUEUED 0x10000002 java/lang/ref/ReferenceQueue Ljava/lang/ref/ReferenceQueue;
+F I 0x10000005 lock 0x10000002 java/lang/ref/ReferenceQueue Ljava/lang/ref/ReferenceQueue$Lock;
+F I 0x10000006 head 0x10000002 java/lang/ref/ReferenceQueue Ljava/lang/ref/Reference;
+F I 0x10000007 queueLength 0x10000002 java/lang/ref/ReferenceQueue J
+F S 0x10000008 $assertionsDisabled 0x10000002 java/lang/ref/ReferenceQueue Z
+C 0x10000009 java/lang/String 0x10000000
+F I 0x1000000a value 0x10000009 java/lang/String [B
+F I 0x1000000b coder 0x10000009 java/lang/String B
+F I 0x1000000c hash 0x10000009 java/lang/String I
+F I 0x1000000d hashIsZero 0x10000009 java/lang/String Z
+F S 0x1000000e serialVersionUID 0x10000009 java/lang/String J
+F S 0x1000000f COMPACT_STRINGS 0x10000009 java/lang/String Z
+F S 0x10000010 serialPersistentFields 0x10000009 java/lang/String [Ljava/io/ObjectStreamField;
+F S 0x10000011 CASE_INSENSITIVE_ORDER 0x10000009 java/lang/String Ljava/util/Comparator;
+F S 0x10000012 LATIN1 0x10000009 java/lang/String B
+F S 0x10000013 UTF16 0x10000009 java/lang/String B
+C 0x10000014 jdk/internal/misc/Unsafe 0x10000000
+F S 0x10000015 theUnsafe 0x10000014 jdk/internal/misc/Unsafe Ljdk/internal/misc/Unsafe;
+F S 0x10000016 INVALID_FIELD_OFFSET 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x10000017 ARRAY_BOOLEAN_BASE_OFFSET 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x10000018 ARRAY_BYTE_BASE_OFFSET 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x10000019 ARRAY_SHORT_BASE_OFFSET 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x1000001a ARRAY_CHAR_BASE_OFFSET 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x1000001b ARRAY_INT_BASE_OFFSET 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x1000001c ARRAY_LONG_BASE_OFFSET 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x1000001d ARRAY_FLOAT_BASE_OFFSET 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x1000001e ARRAY_DOUBLE_BASE_OFFSET 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x1000001f ARRAY_OBJECT_BASE_OFFSET 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x10000020 ARRAY_BOOLEAN_INDEX_SCALE 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x10000021 ARRAY_BYTE_INDEX_SCALE 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x10000022 ARRAY_SHORT_INDEX_SCALE 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x10000023 ARRAY_CHAR_INDEX_SCALE 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x10000024 ARRAY_INT_INDEX_SCALE 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x10000025 ARRAY_LONG_INDEX_SCALE 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x10000026 ARRAY_FLOAT_INDEX_SCALE 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x10000027 ARRAY_DOUBLE_INDEX_SCALE 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x10000028 ARRAY_OBJECT_INDEX_SCALE 0x10000014 jdk/internal/misc/Unsafe I
+F S 0x10000029 ADDRESS_SIZE 0x10000014 jdk/internal/misc/Unsafe I
+C 0x1000002a java/util/AbstractCollection 0x10000000
+C 0x1000002b java/util/ImmutableCollections$AbstractImmutableCollection 0x1000002a
+C 0x1000002c java/util/ImmutableCollections$AbstractImmutableSet 0x1000002b
+C 0x1000002d java/util/ImmutableCollections$SetN 0x1000002c
+F I 0x1000002e elements 0x1000002d java/util/ImmutableCollections$SetN [Ljava/lang/Object;
+F I 0x1000002f size 0x1000002d java/util/ImmutableCollections$SetN I
+C 0x10000030 java/util/AbstractList 0x1000002a
+F I 0x10000031 modCount 0x10000030 java/util/AbstractList I
+C 0x10000032 java/util/Collections$EmptyList 0x10000030
+F S 0x10000033 serialVersionUID 0x10000032 java/util/Collections$EmptyList J
+C 0x10000034 java/lang/ModuleLayer 0x10000000
+F S 0x10000035 EMPTY_LAYER 0x10000034 java/lang/ModuleLayer Ljava/lang/ModuleLayer;
+F I 0x10000036 cf 0x10000034 java/lang/ModuleLayer Ljava/lang/module/Configuration;
+F I 0x10000037 parents 0x10000034 java/lang/ModuleLayer Ljava/util/List;
+F I 0x10000038 nameToModule 0x10000034 java/lang/ModuleLayer Ljava/util/Map;
+F I 0x10000039 allLayers 0x10000034 java/lang/ModuleLayer Ljava/util/List;
+F I 0x1000003a modules 0x10000034 java/lang/ModuleLayer Ljava/util/Set;
+F I 0x1000003b servicesCatalog 0x10000034 java/lang/ModuleLayer Ljdk/internal/module/ServicesCatalog;
+F S 0x1000003c CLV 0x10000034 java/lang/ModuleLayer Ljdk/internal/loader/ClassLoaderValue;
+C 0x1000003d java/util/AbstractMap 0x10000000
+F I 0x1000003e keySet 0x1000003d java/util/AbstractMap Ljava/util/Set;
+F I 0x1000003f values 0x1000003d java/util/AbstractMap Ljava/util/Collection;
+C 0x10000040 java/util/HashMap 0x1000003d
+F S 0x10000041 serialVersionUID 0x10000040 java/util/HashMap J
+F S 0x10000042 DEFAULT_INITIAL_CAPACITY 0x10000040 java/util/HashMap I
+F S 0x10000043 MAXIMUM_CAPACITY 0x10000040 java/util/HashMap I
+F S 0x10000044 DEFAULT_LOAD_FACTOR 0x10000040 java/util/HashMap F
+F S 0x10000045 TREEIFY_THRESHOLD 0x10000040 java/util/HashMap I
+F S 0x10000046 UNTREEIFY_THRESHOLD 0x10000040 java/util/HashMap I
+F S 0x10000047 MIN_TREEIFY_CAPACITY 0x10000040 java/util/HashMap I
+F I 0x10000048 table 0x10000040 java/util/HashMap [Ljava/util/HashMap$Node;
+F I 0x10000049 entrySet 0x10000040 java/util/HashMap Ljava/util/Set;
+F I 0x1000004a size 0x10000040 java/util/HashMap I
+F I 0x1000004b modCount 0x10000040 java/util/HashMap I
+F I 0x1000004c threshold 0x10000040 java/util/HashMap I
+F I 0x1000004d loadFactor 0x10000040 java/util/HashMap F
+C 0x1000004e java/util/HashMap$Node 0x10000000
+F I 0x1000004f hash 0x1000004e java/util/HashMap$Node I
+F I 0x10000050 key 0x1000004e java/util/HashMap$Node Ljava/lang/Object;
+F I 0x10000051 value 0x1000004e java/util/HashMap$Node Ljava/lang/Object;
+F I 0x10000052 next 0x1000004e java/util/HashMap$Node Ljava/util/HashMap$Node;
+C 0x10000053 java/util/ImmutableCollections$AbstractImmutableList 0x1000002b
+C 0x10000054 java/util/ImmutableCollections$List12 0x10000053
+F I 0x10000055 e0 0x10000054 java/util/ImmutableCollections$List12 Ljava/lang/Object;
+F I 0x10000056 e1 0x10000054 java/util/ImmutableCollections$List12 Ljava/lang/Object;
+C 0x10000057 java/util/ImmutableCollections$AbstractImmutableMap 0x1000003d
+C 0x10000058 java/util/ImmutableCollections$MapN 0x10000057
+F I 0x10000059 table 0x10000058 java/util/ImmutableCollections$MapN [Ljava/lang/Object;
+F I 0x1000005a size 0x10000058 java/util/ImmutableCollections$MapN I
+C 0x1000005b java/util/ImmutableCollections$ListN 0x10000053
+F I 0x1000005c elements 0x1000005b java/util/ImmutableCollections$ListN [Ljava/lang/Object;
+F I 0x1000005d allowNulls 0x1000005b java/util/ImmutableCollections$ListN Z
+C 0x1000005e java/lang/module/Configuration 0x10000000
+F S 0x1000005f EMPTY_CONFIGURATION 0x1000005e java/lang/module/Configuration Ljava/lang/module/Configuration;
+F I 0x10000060 parents 0x1000005e java/lang/module/Configuration Ljava/util/List;
+F I 0x10000061 graph 0x1000005e java/lang/module/Configuration Ljava/util/Map;
+F I 0x10000062 modules 0x1000005e java/lang/module/Configuration Ljava/util/Set;
+F I 0x10000063 nameToModule 0x1000005e java/lang/module/Configuration Ljava/util/Map;
+F I 0x10000064 targetPlatform 0x1000005e java/lang/module/Configuration Ljava/lang/String;
+F I 0x10000065 allConfigurations 0x1000005e java/lang/module/Configuration Ljava/util/List;
+F S 0x10000066 $assertionsDisabled 0x1000005e java/lang/module/Configuration Z
+C 0x10000067 java/lang/module/ResolvedModule 0x10000000
+F I 0x10000068 cf 0x10000067 java/lang/module/ResolvedModule Ljava/lang/module/Configuration;
+F I 0x10000069 mref 0x10000067 java/lang/module/ResolvedModule Ljava/lang/module/ModuleReference;
+C 0x1000006a java/lang/module/ModuleReference 0x10000000
+F I 0x1000006b descriptor 0x1000006a java/lang/module/ModuleReference Ljava/lang/module/ModuleDescriptor;
+F I 0x1000006c location 0x1000006a java/lang/module/ModuleReference Ljava/net/URI;
+C 0x1000006d jdk/internal/module/ModuleReferenceImpl 0x1000006a
+F I 0x1000006e location 0x1000006d jdk/internal/module/ModuleReferenceImpl Ljava/net/URI;
+F I 0x1000006f readerSupplier 0x1000006d jdk/internal/module/ModuleReferenceImpl Ljava/util/function/Supplier;
+F I 0x10000070 patcher 0x1000006d jdk/internal/module/ModuleReferenceImpl Ljdk/internal/module/ModulePatcher;
+F I 0x10000071 target 0x1000006d jdk/internal/module/ModuleReferenceImpl Ljdk/internal/module/ModuleTarget;
+F I 0x10000072 recordedHashes 0x1000006d jdk/internal/module/ModuleReferenceImpl Ljdk/internal/module/ModuleHashes;
+F I 0x10000073 hasher 0x1000006d jdk/internal/module/ModuleReferenceImpl Ljdk/internal/module/ModuleHashes$HashSupplier;
+F I 0x10000074 moduleResolution 0x1000006d jdk/internal/module/ModuleReferenceImpl Ljdk/internal/module/ModuleResolution;
+F I 0x10000075 cachedHash 0x1000006d jdk/internal/module/ModuleReferenceImpl [B
+F I 0x10000076 hash 0x1000006d jdk/internal/module/ModuleReferenceImpl I
+C 0x10000077 jdk/internal/module/SystemModuleFinders$3 0x10000000
+F I 0x10000078 val$hash 0x10000077 jdk/internal/module/SystemModuleFinders$3 [B
+C 0x10000079 jdk/internal/module/SystemModuleFinders$2 0x10000000
+F I 0x1000007a val$mn 0x10000079 jdk/internal/module/SystemModuleFinders$2 Ljava/lang/String;
+F I 0x1000007b val$uri 0x10000079 jdk/internal/module/SystemModuleFinders$2 Ljava/net/URI;
+C 0x1000007c java/net/URI 0x10000000
+F S 0x1000007d serialVersionUID 0x1000007c java/net/URI J
+F I 0x1000007e scheme 0x1000007c java/net/URI Ljava/lang/String;
+F I 0x1000007f fragment 0x1000007c java/net/URI Ljava/lang/String;
+F I 0x10000080 authority 0x1000007c java/net/URI Ljava/lang/String;
+F I 0x10000081 userInfo 0x1000007c java/net/URI Ljava/lang/String;
+F I 0x10000082 host 0x1000007c java/net/URI Ljava/lang/String;
+F I 0x10000083 port 0x1000007c java/net/URI I
+F I 0x10000084 path 0x1000007c java/net/URI Ljava/lang/String;
+F I 0x10000085 query 0x1000007c java/net/URI Ljava/lang/String;
+F I 0x10000086 schemeSpecificPart 0x1000007c java/net/URI Ljava/lang/String;
+F I 0x10000087 hash 0x1000007c java/net/URI I
+F I 0x10000088 decodedUserInfo 0x1000007c java/net/URI Ljava/lang/String;
+F I 0x10000089 decodedAuthority 0x1000007c java/net/URI Ljava/lang/String;
+F I 0x1000008a decodedPath 0x1000007c java/net/URI Ljava/lang/String;
+F I 0x1000008b decodedQuery 0x1000007c java/net/URI Ljava/lang/String;
+F I 0x1000008c decodedFragment 0x1000007c java/net/URI Ljava/lang/String;
+F I 0x1000008d decodedSchemeSpecificPart 0x1000007c java/net/URI Ljava/lang/String;
+F I 0x1000008e string 0x1000007c java/net/URI Ljava/lang/String;
+F S 0x1000008f L_DIGIT 0x1000007c java/net/URI J
+F S 0x10000090 H_DIGIT 0x1000007c java/net/URI J
+F S 0x10000091 L_UPALPHA 0x1000007c java/net/URI J
+F S 0x10000092 H_UPALPHA 0x1000007c java/net/URI J
+F S 0x10000093 L_LOWALPHA 0x1000007c java/net/URI J
+F S 0x10000094 H_LOWALPHA 0x1000007c java/net/URI J
+F S 0x10000095 L_ALPHA 0x1000007c java/net/URI J
+F S 0x10000096 H_ALPHA 0x1000007c java/net/URI J
+F S 0x10000097 L_ALPHANUM 0x1000007c java/net/URI J
+F S 0x10000098 H_ALPHANUM 0x1000007c java/net/URI J
+F S 0x10000099 L_HEX 0x1000007c java/net/URI J
+F S 0x1000009a H_HEX 0x1000007c java/net/URI J
+F S 0x1000009b L_MARK 0x1000007c java/net/URI J
+F S 0x1000009c H_MARK 0x1000007c java/net/URI J
+F S 0x1000009d L_UNRESERVED 0x1000007c java/net/URI J
+F S 0x1000009e H_UNRESERVED 0x1000007c java/net/URI J
+F S 0x1000009f L_RESERVED 0x1000007c java/net/URI J
+F S 0x100000a0 H_RESERVED 0x1000007c java/net/URI J
+F S 0x100000a1 L_ESCAPED 0x1000007c java/net/URI J
+F S 0x100000a2 H_ESCAPED 0x1000007c java/net/URI J
+F S 0x100000a3 L_URIC 0x1000007c java/net/URI J
+F S 0x100000a4 H_URIC 0x1000007c java/net/URI J
+F S 0x100000a5 L_PCHAR 0x1000007c java/net/URI J
+F S 0x100000a6 H_PCHAR 0x1000007c java/net/URI J
+F S 0x100000a7 L_PATH 0x1000007c java/net/URI J
+F S 0x100000a8 H_PATH 0x1000007c java/net/URI J
+F S 0x100000a9 L_DASH 0x1000007c java/net/URI J
+F S 0x100000aa H_DASH 0x1000007c java/net/URI J
+F S 0x100000ab L_DOT 0x1000007c java/net/URI J
+F S 0x100000ac H_DOT 0x1000007c java/net/URI J
+F S 0x100000ad L_USERINFO 0x1000007c java/net/URI J
+F S 0x100000ae H_USERINFO 0x1000007c java/net/URI J
+F S 0x100000af L_REG_NAME 0x1000007c java/net/URI J
+F S 0x100000b0 H_REG_NAME 0x1000007c java/net/URI J
+F S 0x100000b1 L_SERVER 0x1000007c java/net/URI J
+F S 0x100000b2 H_SERVER 0x1000007c java/net/URI J
+F S 0x100000b3 L_SERVER_PERCENT 0x1000007c java/net/URI J
+F S 0x100000b4 H_SERVER_PERCENT 0x1000007c java/net/URI J
+F S 0x100000b5 L_SCHEME 0x1000007c java/net/URI J
+F S 0x100000b6 H_SCHEME 0x1000007c java/net/URI J
+F S 0x100000b7 L_SCOPE_ID 0x1000007c java/net/URI J
+F S 0x100000b8 H_SCOPE_ID 0x1000007c java/net/URI J
+F S 0x100000b9 hexDigits 0x1000007c java/net/URI [C
+F S 0x100000ba $assertionsDisabled 0x1000007c java/net/URI Z
+C 0x100000bb java/lang/module/ModuleDescriptor 0x10000000
+F I 0x100000bc name 0x100000bb java/lang/module/ModuleDescriptor Ljava/lang/String;
+F I 0x100000bd version 0x100000bb java/lang/module/ModuleDescriptor Ljava/lang/module/ModuleDescriptor$Version;
+F I 0x100000be rawVersionString 0x100000bb java/lang/module/ModuleDescriptor Ljava/lang/String;
+F I 0x100000bf modifiers 0x100000bb java/lang/module/ModuleDescriptor Ljava/util/Set;
+F I 0x100000c0 open 0x100000bb java/lang/module/ModuleDescriptor Z
+F I 0x100000c1 automatic 0x100000bb java/lang/module/ModuleDescriptor Z
+F I 0x100000c2 requires 0x100000bb java/lang/module/ModuleDescriptor Ljava/util/Set;
+F I 0x100000c3 exports 0x100000bb java/lang/module/ModuleDescriptor Ljava/util/Set;
+F I 0x100000c4 opens 0x100000bb java/lang/module/ModuleDescriptor Ljava/util/Set;
+F I 0x100000c5 uses 0x100000bb java/lang/module/ModuleDescriptor Ljava/util/Set;
+F I 0x100000c6 provides 0x100000bb java/lang/module/ModuleDescriptor Ljava/util/Set;
+F I 0x100000c7 packages 0x100000bb java/lang/module/ModuleDescriptor Ljava/util/Set;
+F I 0x100000c8 mainClass 0x100000bb java/lang/module/ModuleDescriptor Ljava/lang/String;
+F I 0x100000c9 hash 0x100000bb java/lang/module/ModuleDescriptor I
+F S 0x100000ca $assertionsDisabled 0x100000bb java/lang/module/ModuleDescriptor Z
+C 0x100000cb java/util/ImmutableCollections$Set12 0x1000002c
+F I 0x100000cc e0 0x100000cb java/util/ImmutableCollections$Set12 Ljava/lang/Object;
+F I 0x100000cd e1 0x100000cb java/util/ImmutableCollections$Set12 Ljava/lang/Object;
+C 0x100000ce java/lang/module/ModuleDescriptor$Provides 0x10000000
+F I 0x100000cf service 0x100000ce java/lang/module/ModuleDescriptor$Provides Ljava/lang/String;
+F I 0x100000d0 providers 0x100000ce java/lang/module/ModuleDescriptor$Provides Ljava/util/List;
+C 0x100000d1 java/lang/module/ModuleDescriptor$Requires 0x10000000
+F I 0x100000d2 mods 0x100000d1 java/lang/module/ModuleDescriptor$Requires Ljava/util/Set;
+F I 0x100000d3 name 0x100000d1 java/lang/module/ModuleDescriptor$Requires Ljava/lang/String;
+F I 0x100000d4 compiledVersion 0x100000d1 java/lang/module/ModuleDescriptor$Requires Ljava/lang/module/ModuleDescriptor$Version;
+F I 0x100000d5 rawCompiledVersion 0x100000d1 java/lang/module/ModuleDescriptor$Requires Ljava/lang/String;
+F S 0x100000d6 $assertionsDisabled 0x100000d1 java/lang/module/ModuleDescriptor$Requires Z
+C 0x100000d7 java/lang/Enum 0x10000000
+F I 0x100000d8 name 0x100000d7 java/lang/Enum Ljava/lang/String;
+F I 0x100000d9 ordinal 0x100000d7 java/lang/Enum I
+C 0x100000da java/lang/module/ModuleDescriptor$Requires$Modifier 0x100000d7
+F S 0x100000db TRANSITIVE 0x100000da java/lang/module/ModuleDescriptor$Requires$Modifier Ljava/lang/module/ModuleDescriptor$Requires$Modifier;
+F S 0x100000dc STATIC 0x100000da java/lang/module/ModuleDescriptor$Requires$Modifier Ljava/lang/module/ModuleDescriptor$Requires$Modifier;
+F S 0x100000dd SYNTHETIC 0x100000da java/lang/module/ModuleDescriptor$Requires$Modifier Ljava/lang/module/ModuleDescriptor$Requires$Modifier;
+F S 0x100000de MANDATED 0x100000da java/lang/module/ModuleDescriptor$Requires$Modifier Ljava/lang/module/ModuleDescriptor$Requires$Modifier;
+F S 0x100000df $VALUES 0x100000da java/lang/module/ModuleDescriptor$Requires$Modifier [Ljava/lang/module/ModuleDescriptor$Requires$Modifier;
+C 0x100000e0 java/lang/module/ModuleDescriptor$Version 0x10000000
+F I 0x100000e1 version 0x100000e0 java/lang/module/ModuleDescriptor$Version Ljava/lang/String;
+F I 0x100000e2 sequence 0x100000e0 java/lang/module/ModuleDescriptor$Version Ljava/util/List;
+F I 0x100000e3 pre 0x100000e0 java/lang/module/ModuleDescriptor$Version Ljava/util/List;
+F I 0x100000e4 build 0x100000e0 java/lang/module/ModuleDescriptor$Version Ljava/util/List;
+C 0x100000e5 java/util/ArrayList 0x10000030
+F S 0x100000e6 serialVersionUID 0x100000e5 java/util/ArrayList J
+F S 0x100000e7 DEFAULT_CAPACITY 0x100000e5 java/util/ArrayList I
+F S 0x100000e8 EMPTY_ELEMENTDATA 0x100000e5 java/util/ArrayList [Ljava/lang/Object;
+F S 0x100000e9 DEFAULTCAPACITY_EMPTY_ELEMENTDATA 0x100000e5 java/util/ArrayList [Ljava/lang/Object;
+F I 0x100000ea elementData 0x100000e5 java/util/ArrayList [Ljava/lang/Object;
+F I 0x100000eb size 0x100000e5 java/util/ArrayList I
+C 0x100000ec java/lang/Number 0x10000000
+F S 0x100000ed serialVersionUID 0x100000ec java/lang/Number J
+C 0x100000ee java/lang/Integer 0x100000ec
+F S 0x100000ef MIN_VALUE 0x100000ee java/lang/Integer I
+F S 0x100000f0 MAX_VALUE 0x100000ee java/lang/Integer I
+F S 0x100000f1 TYPE 0x100000ee java/lang/Integer Ljava/lang/Class;
+F S 0x100000f2 digits 0x100000ee java/lang/Integer [C
+F S 0x100000f3 DigitTens 0x100000ee java/lang/Integer [B
+F S 0x100000f4 DigitOnes 0x100000ee java/lang/Integer [B
+F S 0x100000f5 sizeTable 0x100000ee java/lang/Integer [I
+F I 0x100000f6 value 0x100000ee java/lang/Integer I
+F S 0x100000f7 SIZE 0x100000ee java/lang/Integer I
+F S 0x100000f8 BYTES 0x100000ee java/lang/Integer I
+F S 0x100000f9 serialVersionUID 0x100000ee java/lang/Integer J
+C 0x100000fa java/lang/module/ModuleDescriptor$Exports 0x10000000
+F I 0x100000fb mods 0x100000fa java/lang/module/ModuleDescriptor$Exports Ljava/util/Set;
+F I 0x100000fc source 0x100000fa java/lang/module/ModuleDescriptor$Exports Ljava/lang/String;
+F I 0x100000fd targets 0x100000fa java/lang/module/ModuleDescriptor$Exports Ljava/util/Set;
+C 0x100000fe java/lang/module/ModuleDescriptor$Opens 0x10000000
+F I 0x100000ff mods 0x100000fe java/lang/module/ModuleDescriptor$Opens Ljava/util/Set;
+F I 0x10000100 source 0x100000fe java/lang/module/ModuleDescriptor$Opens Ljava/lang/String;
+F I 0x10000101 targets 0x100000fe java/lang/module/ModuleDescriptor$Opens Ljava/util/Set;
+C 0x10000102 jdk/internal/module/ModuleHashes 0x10000000
+F I 0x10000103 algorithm 0x10000102 jdk/internal/module/ModuleHashes Ljava/lang/String;
+F I 0x10000104 nameToHash 0x10000102 jdk/internal/module/ModuleHashes Ljava/util/Map;
+C 0x10000105 java/util/Collections$UnmodifiableMap 0x10000000
+F S 0x10000106 serialVersionUID 0x10000105 java/util/Collections$UnmodifiableMap J
+F I 0x10000107 m 0x10000105 java/util/Collections$UnmodifiableMap Ljava/util/Map;
+F I 0x10000108 keySet 0x10000105 java/util/Collections$UnmodifiableMap Ljava/util/Set;
+F I 0x10000109 entrySet 0x10000105 java/util/Collections$UnmodifiableMap Ljava/util/Set;
+F I 0x1000010a values 0x10000105 java/util/Collections$UnmodifiableMap Ljava/util/Collection;
+C 0x1000010b jdk/internal/module/ModuleTarget 0x10000000
+F I 0x1000010c targetPlatform 0x1000010b jdk/internal/module/ModuleTarget Ljava/lang/String;
+C 0x1000010d java/util/Dictionary 0x10000000
+C 0x1000010e java/util/Hashtable 0x1000010d
+F I 0x1000010f table 0x1000010e java/util/Hashtable [Ljava/util/Hashtable$Entry;
+F I 0x10000110 count 0x1000010e java/util/Hashtable I
+F I 0x10000111 threshold 0x1000010e java/util/Hashtable I
+F I 0x10000112 loadFactor 0x1000010e java/util/Hashtable F
+F I 0x10000113 modCount 0x1000010e java/util/Hashtable I
+F S 0x10000114 serialVersionUID 0x1000010e java/util/Hashtable J
+F S 0x10000115 MAX_ARRAY_SIZE 0x1000010e java/util/Hashtable I
+F I 0x10000116 keySet 0x1000010e java/util/Hashtable Ljava/util/Set;
+F I 0x10000117 entrySet 0x1000010e java/util/Hashtable Ljava/util/Set;
+F I 0x10000118 values 0x1000010e java/util/Hashtable Ljava/util/Collection;
+F S 0x10000119 KEYS 0x1000010e java/util/Hashtable I
+F S 0x1000011a VALUES 0x1000010e java/util/Hashtable I
+F S 0x1000011b ENTRIES 0x1000010e java/util/Hashtable I
+C 0x1000011c java/util/Properties 0x1000010e
+F S 0x1000011d serialVersionUID 0x1000011c java/util/Properties J
+F S 0x1000011e UNSAFE 0x1000011c java/util/Properties Ljdk/internal/misc/Unsafe;
+F I 0x1000011f defaults 0x1000011c java/util/Properties Ljava/util/Properties;
+F I 0x10000120 map 0x1000011c java/util/Properties Ljava/util/concurrent/ConcurrentHashMap;
+F S 0x10000121 hexDigit 0x1000011c java/util/Properties [C
+C 0x10000122 java/util/concurrent/ConcurrentHashMap 0x1000003d
+F S 0x10000123 serialVersionUID 0x10000122 java/util/concurrent/ConcurrentHashMap J
+F S 0x10000124 MAXIMUM_CAPACITY 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x10000125 DEFAULT_CAPACITY 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x10000126 MAX_ARRAY_SIZE 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x10000127 DEFAULT_CONCURRENCY_LEVEL 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x10000128 LOAD_FACTOR 0x10000122 java/util/concurrent/ConcurrentHashMap F
+F S 0x10000129 TREEIFY_THRESHOLD 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x1000012a UNTREEIFY_THRESHOLD 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x1000012b MIN_TREEIFY_CAPACITY 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x1000012c MIN_TRANSFER_STRIDE 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x1000012d RESIZE_STAMP_BITS 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x1000012e MAX_RESIZERS 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x1000012f RESIZE_STAMP_SHIFT 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x10000130 MOVED 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x10000131 TREEBIN 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x10000132 RESERVED 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x10000133 HASH_BITS 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x10000134 NCPU 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x10000135 serialPersistentFields 0x10000122 java/util/concurrent/ConcurrentHashMap [Ljava/io/ObjectStreamField;
+F I 0x10000136 table 0x10000122 java/util/concurrent/ConcurrentHashMap [Ljava/util/concurrent/ConcurrentHashMap$Node;
+F I 0x10000137 nextTable 0x10000122 java/util/concurrent/ConcurrentHashMap [Ljava/util/concurrent/ConcurrentHashMap$Node;
+F I 0x10000138 baseCount 0x10000122 java/util/concurrent/ConcurrentHashMap J
+F I 0x10000139 sizeCtl 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F I 0x1000013a transferIndex 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F I 0x1000013b cellsBusy 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F I 0x1000013c counterCells 0x10000122 java/util/concurrent/ConcurrentHashMap [Ljava/util/concurrent/ConcurrentHashMap$CounterCell;
+F I 0x1000013d keySet 0x10000122 java/util/concurrent/ConcurrentHashMap Ljava/util/concurrent/ConcurrentHashMap$KeySetView;
+F I 0x1000013e values 0x10000122 java/util/concurrent/ConcurrentHashMap Ljava/util/concurrent/ConcurrentHashMap$ValuesView;
+F I 0x1000013f entrySet 0x10000122 java/util/concurrent/ConcurrentHashMap Ljava/util/concurrent/ConcurrentHashMap$EntrySetView;
+F S 0x10000140 U 0x10000122 java/util/concurrent/ConcurrentHashMap Ljdk/internal/misc/Unsafe;
+F S 0x10000141 SIZECTL 0x10000122 java/util/concurrent/ConcurrentHashMap J
+F S 0x10000142 TRANSFERINDEX 0x10000122 java/util/concurrent/ConcurrentHashMap J
+F S 0x10000143 BASECOUNT 0x10000122 java/util/concurrent/ConcurrentHashMap J
+F S 0x10000144 CELLSBUSY 0x10000122 java/util/concurrent/ConcurrentHashMap J
+F S 0x10000145 CELLVALUE 0x10000122 java/util/concurrent/ConcurrentHashMap J
+F S 0x10000146 ABASE 0x10000122 java/util/concurrent/ConcurrentHashMap I
+F S 0x10000147 ASHIFT 0x10000122 java/util/concurrent/ConcurrentHashMap I
+C 0x10000148 java/util/concurrent/ConcurrentHashMap$Node 0x10000000
+F I 0x10000149 hash 0x10000148 java/util/concurrent/ConcurrentHashMap$Node I
+F I 0x1000014a key 0x10000148 java/util/concurrent/ConcurrentHashMap$Node Ljava/lang/Object;
+F I 0x1000014b val 0x10000148 java/util/concurrent/ConcurrentHashMap$Node Ljava/lang/Object;
+F I 0x1000014c next 0x10000148 java/util/concurrent/ConcurrentHashMap$Node Ljava/util/concurrent/ConcurrentHashMap$Node;
+C 0x1000014d java/io/OutputStream 0x10000000
+C 0x1000014e java/io/FilterOutputStream 0x1000014d
+F I 0x1000014f out 0x1000014e java/io/FilterOutputStream Ljava/io/OutputStream;
+F I 0x10000150 closed 0x1000014e java/io/FilterOutputStream Z
+F I 0x10000151 closeLock 0x1000014e java/io/FilterOutputStream Ljava/lang/Object;
+C 0x10000152 java/io/PrintStream 0x1000014e
+F I 0x10000153 autoFlush 0x10000152 java/io/PrintStream Z
+F I 0x10000154 trouble 0x10000152 java/io/PrintStream Z
+F I 0x10000155 formatter 0x10000152 java/io/PrintStream Ljava/util/Formatter;
+F I 0x10000156 textOut 0x10000152 java/io/PrintStream Ljava/io/BufferedWriter;
+F I 0x10000157 charOut 0x10000152 java/io/PrintStream Ljava/io/OutputStreamWriter;
+F I 0x10000158 closing 0x10000152 java/io/PrintStream Z
+C 0x10000159 java/io/Writer 0x10000000
+F I 0x1000015a writeBuffer 0x10000159 java/io/Writer [C
+F S 0x1000015b WRITE_BUFFER_SIZE 0x10000159 java/io/Writer I
+F I 0x1000015c lock 0x10000159 java/io/Writer Ljava/lang/Object;
+C 0x1000015d java/io/OutputStreamWriter 0x10000159
+F I 0x1000015e se 0x1000015d java/io/OutputStreamWriter Lsun/nio/cs/StreamEncoder;
+C 0x1000015f sun/nio/cs/StreamEncoder 0x10000159
+F S 0x10000160 DEFAULT_BYTE_BUFFER_SIZE 0x1000015f sun/nio/cs/StreamEncoder I
+F I 0x10000161 closed 0x1000015f sun/nio/cs/StreamEncoder Z
+F I 0x10000162 cs 0x1000015f sun/nio/cs/StreamEncoder Ljava/nio/charset/Charset;
+F I 0x10000163 encoder 0x1000015f sun/nio/cs/StreamEncoder Ljava/nio/charset/CharsetEncoder;
+F I 0x10000164 bb 0x1000015f sun/nio/cs/StreamEncoder Ljava/nio/ByteBuffer;
+F I 0x10000165 out 0x1000015f sun/nio/cs/StreamEncoder Ljava/io/OutputStream;
+F I 0x10000166 ch 0x1000015f sun/nio/cs/StreamEncoder Ljava/nio/channels/WritableByteChannel;
+F I 0x10000167 haveLeftoverChar 0x1000015f sun/nio/cs/StreamEncoder Z
+F I 0x10000168 leftoverChar 0x1000015f sun/nio/cs/StreamEncoder C
+F I 0x10000169 lcb 0x1000015f sun/nio/cs/StreamEncoder Ljava/nio/CharBuffer;
+F S 0x1000016a $assertionsDisabled 0x1000015f sun/nio/cs/StreamEncoder Z
+C 0x1000016b java/nio/Buffer 0x10000000
+F S 0x1000016c UNSAFE 0x1000016b java/nio/Buffer Ljdk/internal/misc/Unsafe;
+F S 0x1000016d SCOPED_MEMORY_ACCESS 0x1000016b java/nio/Buffer Ljdk/internal/misc/ScopedMemoryAccess;
+F S 0x1000016e SPLITERATOR_CHARACTERISTICS 0x1000016b java/nio/Buffer I
+F I 0x1000016f mark 0x1000016b java/nio/Buffer I
+F I 0x10000170 position 0x1000016b java/nio/Buffer I
+F I 0x10000171 limit 0x1000016b java/nio/Buffer I
+F I 0x10000172 capacity 0x1000016b java/nio/Buffer I
+F I 0x10000173 address 0x1000016b java/nio/Buffer J
+F I 0x10000174 segment 0x1000016b java/nio/Buffer Ljdk/internal/access/foreign/MemorySegmentProxy;
+F S 0x10000175 $assertionsDisabled 0x1000016b java/nio/Buffer Z
+C 0x10000176 java/nio/ByteBuffer 0x1000016b
+F I 0x10000177 hb 0x10000176 java/nio/ByteBuffer [B
+F I 0x10000178 offset 0x10000176 java/nio/ByteBuffer I
+F I 0x10000179 isReadOnly 0x10000176 java/nio/ByteBuffer Z
+F I 0x1000017a bigEndian 0x10000176 java/nio/ByteBuffer Z
+F I 0x1000017b nativeByteOrder 0x10000176 java/nio/ByteBuffer Z
+F S 0x1000017c $assertionsDisabled 0x10000176 java/nio/ByteBuffer Z
+C 0x1000017d java/nio/HeapByteBuffer 0x10000176
+F S 0x1000017e ARRAY_BASE_OFFSET 0x1000017d java/nio/HeapByteBuffer J
+F S 0x1000017f ARRAY_INDEX_SCALE 0x1000017d java/nio/HeapByteBuffer J
+F S 0x10000180 $assertionsDisabled 0x1000017d java/nio/HeapByteBuffer Z
+C 0x10000181 java/nio/charset/CharsetEncoder 0x10000000
+F I 0x10000182 charset 0x10000181 java/nio/charset/CharsetEncoder Ljava/nio/charset/Charset;
+F I 0x10000183 averageBytesPerChar 0x10000181 java/nio/charset/CharsetEncoder F
+F I 0x10000184 maxBytesPerChar 0x10000181 java/nio/charset/CharsetEncoder F
+F I 0x10000185 replacement 0x10000181 java/nio/charset/CharsetEncoder [B
+F I 0x10000186 malformedInputAction 0x10000181 java/nio/charset/CharsetEncoder Ljava/nio/charset/CodingErrorAction;
+F I 0x10000187 unmappableCharacterAction 0x10000181 java/nio/charset/CharsetEncoder Ljava/nio/charset/CodingErrorAction;
+F S 0x10000188 ST_RESET 0x10000181 java/nio/charset/CharsetEncoder I
+F S 0x10000189 ST_CODING 0x10000181 java/nio/charset/CharsetEncoder I
+F S 0x1000018a ST_END 0x10000181 java/nio/charset/CharsetEncoder I
+F S 0x1000018b ST_FLUSHED 0x10000181 java/nio/charset/CharsetEncoder I
+F I 0x1000018c state 0x10000181 java/nio/charset/CharsetEncoder I
+F S 0x1000018d stateNames 0x10000181 java/nio/charset/CharsetEncoder [Ljava/lang/String;
+F I 0x1000018e cachedDecoder 0x10000181 java/nio/charset/CharsetEncoder Ljava/lang/ref/WeakReference;
+F S 0x1000018f $assertionsDisabled 0x10000181 java/nio/charset/CharsetEncoder Z
+C 0x10000190 sun/nio/cs/UTF_8$Encoder 0x10000181
+F I 0x10000191 sgp 0x10000190 sun/nio/cs/UTF_8$Encoder Lsun/nio/cs/Surrogate$Parser;
+C 0x10000192 java/nio/charset/CodingErrorAction 0x10000000
+F I 0x10000193 name 0x10000192 java/nio/charset/CodingErrorAction Ljava/lang/String;
+F S 0x10000194 IGNORE 0x10000192 java/nio/charset/CodingErrorAction Ljava/nio/charset/CodingErrorAction;
+F S 0x10000195 REPLACE 0x10000192 java/nio/charset/CodingErrorAction Ljava/nio/charset/CodingErrorAction;
+F S 0x10000196 REPORT 0x10000192 java/nio/charset/CodingErrorAction Ljava/nio/charset/CodingErrorAction;
+C 0x10000197 java/nio/charset/Charset 0x10000000
+F S 0x10000198 standardProvider 0x10000197 java/nio/charset/Charset Ljava/nio/charset/spi/CharsetProvider;
+F S 0x10000199 zeroAliases 0x10000197 java/nio/charset/Charset [Ljava/lang/String;
+F S 0x1000019a cache1 0x10000197 java/nio/charset/Charset [Ljava/lang/Object;
+F S 0x1000019b cache2 0x10000197 java/nio/charset/Charset [Ljava/lang/Object;
+F S 0x1000019c gate 0x10000197 java/nio/charset/Charset Ljava/lang/ThreadLocal;
+F S 0x1000019d defaultCharset 0x10000197 java/nio/charset/Charset Ljava/nio/charset/Charset;
+F I 0x1000019e name 0x10000197 java/nio/charset/Charset Ljava/lang/String;
+F I 0x1000019f aliases 0x10000197 java/nio/charset/Charset [Ljava/lang/String;
+F I 0x100001a0 aliasSet 0x10000197 java/nio/charset/Charset Ljava/util/Set;
+C 0x100001a1 sun/nio/cs/Unicode 0x10000197
+C 0x100001a2 sun/nio/cs/UTF_8 0x100001a1
+F S 0x100001a3 INSTANCE 0x100001a2 sun/nio/cs/UTF_8 Lsun/nio/cs/UTF_8;
+C 0x100001a4 java/io/BufferedWriter 0x10000159
+F I 0x100001a5 out 0x100001a4 java/io/BufferedWriter Ljava/io/Writer;
+F I 0x100001a6 cb 0x100001a4 java/io/BufferedWriter [C
+F I 0x100001a7 nChars 0x100001a4 java/io/BufferedWriter I
+F I 0x100001a8 nextChar 0x100001a4 java/io/BufferedWriter I
+F S 0x100001a9 defaultCharBufferSize 0x100001a4 java/io/BufferedWriter I
+C 0x100001aa java/io/BufferedOutputStream 0x1000014e
+F I 0x100001ab buf 0x100001aa java/io/BufferedOutputStream [B
+F I 0x100001ac count 0x100001aa java/io/BufferedOutputStream I
+C 0x100001ad java/io/FileOutputStream 0x1000014d
+F S 0x100001ae fdAccess 0x100001ad java/io/FileOutputStream Ljdk/internal/access/JavaIOFileDescriptorAccess;
+F I 0x100001af fd 0x100001ad java/io/FileOutputStream Ljava/io/FileDescriptor;
+F I 0x100001b0 channel 0x100001ad java/io/FileOutputStream Ljava/nio/channels/FileChannel;
+F I 0x100001b1 path 0x100001ad java/io/FileOutputStream Ljava/lang/String;
+F I 0x100001b2 closeLock 0x100001ad java/io/FileOutputStream Ljava/lang/Object;
+F I 0x100001b3 closed 0x100001ad java/io/FileOutputStream Z
+C 0x100001b4 java/io/FileDescriptor 0x10000000
+F I 0x100001b5 fd 0x100001b4 java/io/FileDescriptor I
+F I 0x100001b6 handle 0x100001b4 java/io/FileDescriptor J
+F I 0x100001b7 parent 0x100001b4 java/io/FileDescriptor Ljava/io/Closeable;
+F I 0x100001b8 otherParents 0x100001b4 java/io/FileDescriptor Ljava/util/List;
+F I 0x100001b9 closed 0x100001b4 java/io/FileDescriptor Z
+F I 0x100001ba append 0x100001b4 java/io/FileDescriptor Z
+F I 0x100001bb cleanup 0x100001b4 java/io/FileDescriptor Ljdk/internal/ref/PhantomCleanable;
+F S 0x100001bc in 0x100001b4 java/io/FileDescriptor Ljava/io/FileDescriptor;
+F S 0x100001bd out 0x100001b4 java/io/FileDescriptor Ljava/io/FileDescriptor;
+F S 0x100001be err 0x100001b4 java/io/FileDescriptor Ljava/io/FileDescriptor;
+C 0x100001bf java/io/InputStream 0x10000000
+F S 0x100001c0 MAX_SKIP_BUFFER_SIZE 0x100001bf java/io/InputStream I
+F S 0x100001c1 DEFAULT_BUFFER_SIZE 0x100001bf java/io/InputStream I
+F S 0x100001c2 MAX_BUFFER_SIZE 0x100001bf java/io/InputStream I
+C 0x100001c3 java/io/FilterInputStream 0x100001bf
+F I 0x100001c4 in 0x100001c3 java/io/FilterInputStream Ljava/io/InputStream;
+C 0x100001c5 java/io/BufferedInputStream 0x100001c3
+F S 0x100001c6 DEFAULT_BUFFER_SIZE 0x100001c5 java/io/BufferedInputStream I
+F S 0x100001c7 U 0x100001c5 java/io/BufferedInputStream Ljdk/internal/misc/Unsafe;
+F S 0x100001c8 BUF_OFFSET 0x100001c5 java/io/BufferedInputStream J
+F I 0x100001c9 buf 0x100001c5 java/io/BufferedInputStream [B
+F I 0x100001ca count 0x100001c5 java/io/BufferedInputStream I
+F I 0x100001cb pos 0x100001c5 java/io/BufferedInputStream I
+F I 0x100001cc markpos 0x100001c5 java/io/BufferedInputStream I
+F I 0x100001cd marklimit 0x100001c5 java/io/BufferedInputStream I
+C 0x100001ce java/io/FileInputStream 0x100001bf
+F I 0x100001cf fd 0x100001ce java/io/FileInputStream Ljava/io/FileDescriptor;
+F I 0x100001d0 path 0x100001ce java/io/FileInputStream Ljava/lang/String;
+F I 0x100001d1 channel 0x100001ce java/io/FileInputStream Ljava/nio/channels/FileChannel;
+F I 0x100001d2 closeLock 0x100001ce java/io/FileInputStream Ljava/lang/Object;
+F I 0x100001d3 closed 0x100001ce java/io/FileInputStream Z
+C 0x100001d4 jdk/internal/reflect/ReflectionFactory 0x10000000
+F S 0x100001d5 initted 0x100001d4 jdk/internal/reflect/ReflectionFactory Z
+F S 0x100001d6 soleInstance 0x100001d4 jdk/internal/reflect/ReflectionFactory Ljdk/internal/reflect/ReflectionFactory;
+F S 0x100001d7 hasStaticInitializerMethod 0x100001d4 jdk/internal/reflect/ReflectionFactory Ljava/lang/reflect/Method;
+F S 0x100001d8 noInflation 0x100001d4 jdk/internal/reflect/ReflectionFactory Z
+F S 0x100001d9 inflationThreshold 0x100001d4 jdk/internal/reflect/ReflectionFactory I
+F S 0x100001da disableSerialConstructorChecks 0x100001d4 jdk/internal/reflect/ReflectionFactory Z
+F I 0x100001db langReflectAccess 0x100001d4 jdk/internal/reflect/ReflectionFactory Ljdk/internal/access/JavaLangReflectAccess;
+F S 0x100001dc $assertionsDisabled 0x100001d4 jdk/internal/reflect/ReflectionFactory Z
+C 0x100001dd java/lang/reflect/ReflectAccess 0x10000000
+C 0x100001de jdk/internal/loader/BuiltinClassLoader$LoadedModule 0x10000000
+F I 0x100001df loader 0x100001de jdk/internal/loader/BuiltinClassLoader$LoadedModule Ljdk/internal/loader/BuiltinClassLoader;
+F I 0x100001e0 mref 0x100001de jdk/internal/loader/BuiltinClassLoader$LoadedModule Ljava/lang/module/ModuleReference;
+F I 0x100001e1 uri 0x100001de jdk/internal/loader/BuiltinClassLoader$LoadedModule Ljava/net/URI;
+F I 0x100001e2 codeSourceURL 0x100001de jdk/internal/loader/BuiltinClassLoader$LoadedModule Ljava/net/URL;
+C 0x100001e3 jdk/internal/loader/ClassLoaders$BootClassLoader 0x0
+C 0x100001e4 jdk/internal/loader/URLClassPath 0x10000000
+F S 0x100001e5 USER_AGENT_JAVA_VERSION 0x100001e4 jdk/internal/loader/URLClassPath Ljava/lang/String;
+F S 0x100001e6 JAVA_VERSION 0x100001e4 jdk/internal/loader/URLClassPath Ljava/lang/String;
+F S 0x100001e7 DEBUG 0x100001e4 jdk/internal/loader/URLClassPath Z
+F S 0x100001e8 DISABLE_JAR_CHECKING 0x100001e4 jdk/internal/loader/URLClassPath Z
+F S 0x100001e9 DISABLE_ACC_CHECKING 0x100001e4 jdk/internal/loader/URLClassPath Z
+F S 0x100001ea DISABLE_CP_URL_CHECK 0x100001e4 jdk/internal/loader/URLClassPath Z
+F S 0x100001eb DEBUG_CP_URL_CHECK 0x100001e4 jdk/internal/loader/URLClassPath Z
+F I 0x100001ec path 0x100001e4 jdk/internal/loader/URLClassPath Ljava/util/ArrayList;
+F I 0x100001ed unopenedUrls 0x100001e4 jdk/internal/loader/URLClassPath Ljava/util/ArrayDeque;
+F I 0x100001ee loaders 0x100001e4 jdk/internal/loader/URLClassPath Ljava/util/ArrayList;
+F I 0x100001ef lmap 0x100001e4 jdk/internal/loader/URLClassPath Ljava/util/HashMap;
+F I 0x100001f0 jarHandler 0x100001e4 jdk/internal/loader/URLClassPath Ljava/net/URLStreamHandler;
+F I 0x100001f1 closed 0x100001e4 jdk/internal/loader/URLClassPath Z
+F I 0x100001f2 acc 0x100001e4 jdk/internal/loader/URLClassPath Ljava/security/AccessControlContext;
+F S 0x100001f3 JNUA 0x100001e4 jdk/internal/loader/URLClassPath Ljdk/internal/access/JavaNetURLAccess;
+C 0x100001f4 java/util/ArrayDeque 0x1000002a
+F I 0x100001f5 elements 0x100001f4 java/util/ArrayDeque [Ljava/lang/Object;
+F I 0x100001f6 head 0x100001f4 java/util/ArrayDeque I
+F I 0x100001f7 tail 0x100001f4 java/util/ArrayDeque I
+F S 0x100001f8 MAX_ARRAY_SIZE 0x100001f4 java/util/ArrayDeque I
+F S 0x100001f9 serialVersionUID 0x100001f4 java/util/ArrayDeque J
+C 0x100001fa java/net/URL 0x10000000
+F S 0x100001fb BUILTIN_HANDLERS_PREFIX 0x100001fa java/net/URL Ljava/lang/String;
+F S 0x100001fc serialVersionUID 0x100001fa java/net/URL J
+F S 0x100001fd protocolPathProp 0x100001fa java/net/URL Ljava/lang/String;
+F I 0x100001fe protocol 0x100001fa java/net/URL Ljava/lang/String;
+F I 0x100001ff host 0x100001fa java/net/URL Ljava/lang/String;
+F I 0x10000200 port 0x100001fa java/net/URL I
+F I 0x10000201 file 0x100001fa java/net/URL Ljava/lang/String;
+F I 0x10000202 query 0x100001fa java/net/URL Ljava/lang/String;
+F I 0x10000203 authority 0x100001fa java/net/URL Ljava/lang/String;
+F I 0x10000204 path 0x100001fa java/net/URL Ljava/lang/String;
+F I 0x10000205 userInfo 0x100001fa java/net/URL Ljava/lang/String;
+F I 0x10000206 ref 0x100001fa java/net/URL Ljava/lang/String;
+F I 0x10000207 hostAddress 0x100001fa java/net/URL Ljava/net/InetAddress;
+F I 0x10000208 handler 0x100001fa java/net/URL Ljava/net/URLStreamHandler;
+F I 0x10000209 hashCode 0x100001fa java/net/URL I
+F I 0x1000020a tempState 0x100001fa java/net/URL Ljava/net/UrlDeserializedState;
+F S 0x1000020b factory 0x100001fa java/net/URL Ljava/net/URLStreamHandlerFactory;
+F S 0x1000020c defaultFactory 0x100001fa java/net/URL Ljava/net/URLStreamHandlerFactory;
+F S 0x1000020d gate 0x100001fa java/net/URL Ljava/lang/ThreadLocal;
+F S 0x1000020e handlers 0x100001fa java/net/URL Ljava/util/Hashtable;
+F S 0x1000020f streamHandlerLock 0x100001fa java/net/URL Ljava/lang/Object;
+F S 0x10000210 serialPersistentFields 0x100001fa java/net/URL [Ljava/io/ObjectStreamField;
+C 0x10000211 java/net/URLStreamHandler 0x10000000
+C 0x10000212 sun/net/www/protocol/file/Handler 0x10000211
+C 0x10000213 jdk/internal/loader/NativeLibraries 0x10000000
+F I 0x10000214 libraries 0x10000213 jdk/internal/loader/NativeLibraries Ljava/util/Map;
+F I 0x10000215 loader 0x10000213 jdk/internal/loader/NativeLibraries Ljava/lang/ClassLoader;
+F I 0x10000216 caller 0x10000213 jdk/internal/loader/NativeLibraries Ljava/lang/Class;
+F I 0x10000217 searchJavaLibraryPath 0x10000213 jdk/internal/loader/NativeLibraries Z
+F I 0x10000218 isJNI 0x10000213 jdk/internal/loader/NativeLibraries Z
+F S 0x10000219 defaultLibrary 0x10000213 jdk/internal/loader/NativeLibraries Ljdk/internal/loader/NativeLibrary;
+F S 0x1000021a loadedLibraryNames 0x10000213 jdk/internal/loader/NativeLibraries Ljava/util/Set;
+F S 0x1000021b nativeLibraryContext 0x10000213 jdk/internal/loader/NativeLibraries Ljava/util/Deque;
+F S 0x1000021c $assertionsDisabled 0x10000213 jdk/internal/loader/NativeLibraries Z
+C 0x1000021d java/security/ProtectionDomain$Key 0x10000000
+F I 0x1000021e this$0 0x1000021d java/security/ProtectionDomain$Key Ljava/security/ProtectionDomain;
+C 0x1000021f java/security/CodeSource 0x10000000
+F S 0x10000220 serialVersionUID 0x1000021f java/security/CodeSource J
+F I 0x10000221 location 0x1000021f java/security/CodeSource Ljava/net/URL;
+F I 0x10000222 signers 0x1000021f java/security/CodeSource [Ljava/security/CodeSigner;
+F I 0x10000223 certs 0x1000021f java/security/CodeSource [Ljava/security/cert/Certificate;
+F I 0x10000224 sp 0x1000021f java/security/CodeSource Ljava/net/SocketPermission;
+F I 0x10000225 factory 0x1000021f java/security/CodeSource Ljava/security/cert/CertificateFactory;
+F I 0x10000226 locationNoFragString 0x1000021f java/security/CodeSource Ljava/lang/String;
+C 0x10000227 java/io/ObjectStreamField 0x10000000
+F I 0x10000228 name 0x10000227 java/io/ObjectStreamField Ljava/lang/String;
+F I 0x10000229 signature 0x10000227 java/io/ObjectStreamField Ljava/lang/String;
+F I 0x1000022a type 0x10000227 java/io/ObjectStreamField Ljava/lang/Class;
+F I 0x1000022b typeSignature 0x10000227 java/io/ObjectStreamField Ljava/lang/String;
+F I 0x1000022c unshared 0x10000227 java/io/ObjectStreamField Z
+F I 0x1000022d field 0x10000227 java/io/ObjectStreamField Ljava/lang/reflect/Field;
+F I 0x1000022e offset 0x10000227 java/io/ObjectStreamField I
+C 0x1000022f java/util/Hashtable$Entry 0x10000000
+F I 0x10000230 hash 0x1000022f java/util/Hashtable$Entry I
+F I 0x10000231 key 0x1000022f java/util/Hashtable$Entry Ljava/lang/Object;
+F I 0x10000232 value 0x1000022f java/util/Hashtable$Entry Ljava/lang/Object;
+F I 0x10000233 next 0x1000022f java/util/Hashtable$Entry Ljava/util/Hashtable$Entry;
+C 0x10000234 java/lang/ThreadLocal 0x10000000
+F I 0x10000235 threadLocalHashCode 0x10000234 java/lang/ThreadLocal I
+F S 0x10000236 nextHashCode 0x10000234 java/lang/ThreadLocal Ljava/util/concurrent/atomic/AtomicInteger;
+F S 0x10000237 HASH_INCREMENT 0x10000234 java/lang/ThreadLocal I
+C 0x10000238 java/net/URL$DefaultFactory 0x10000000
+F S 0x10000239 PREFIX 0x10000238 java/net/URL$DefaultFactory Ljava/lang/String;
+C 0x1000023a java/lang/module/ModuleDescriptor$1 0x10000000
+C 0x1000023b jdk/internal/misc/ScopedMemoryAccess 0x10000000
+F S 0x1000023c UNSAFE 0x1000023b jdk/internal/misc/ScopedMemoryAccess Ljdk/internal/misc/Unsafe;
+F S 0x1000023d theScopedMemoryAccess 0x1000023b jdk/internal/misc/ScopedMemoryAccess Ljdk/internal/misc/ScopedMemoryAccess;
+C 0x1000023e java/security/ProtectionDomain$JavaSecurityAccessImpl 0x10000000
+C 0x1000023f java/nio/Buffer$1 0x10000000
+C 0x10000240 java/net/URL$3 0x10000000
+C 0x10000241 java/net/URI$1 0x10000000
+C 0x10000242 java/io/FileDescriptor$1 0x10000000
+C 0x10000243 java/lang/ref/Reference$1 0x10000000
+C 0x10000244 java/lang/invoke/MethodHandles$Lookup 0x10000000
+F I 0x10000245 lookupClass 0x10000244 java/lang/invoke/MethodHandles$Lookup Ljava/lang/Class;
+F I 0x10000246 prevLookupClass 0x10000244 java/lang/invoke/MethodHandles$Lookup Ljava/lang/Class;
+F I 0x10000247 allowedModes 0x10000244 java/lang/invoke/MethodHandles$Lookup I
+F S 0x10000248 PUBLIC 0x10000244 java/lang/invoke/MethodHandles$Lookup I
+F S 0x10000249 PRIVATE 0x10000244 java/lang/invoke/MethodHandles$Lookup I
+F S 0x1000024a PROTECTED 0x10000244 java/lang/invoke/MethodHandles$Lookup I
+F S 0x1000024b PACKAGE 0x10000244 java/lang/invoke/MethodHandles$Lookup I
+F S 0x1000024c MODULE 0x10000244 java/lang/invoke/MethodHandles$Lookup I
+F S 0x1000024d UNCONDITIONAL 0x10000244 java/lang/invoke/MethodHandles$Lookup I
+F S 0x1000024e ORIGINAL 0x10000244 java/lang/invoke/MethodHandles$Lookup I
+F S 0x1000024f ALL_MODES 0x10000244 java/lang/invoke/MethodHandles$Lookup I
+F S 0x10000250 FULL_POWER_MODES 0x10000244 java/lang/invoke/MethodHandles$Lookup I
+F S 0x10000251 TRUSTED 0x10000244 java/lang/invoke/MethodHandles$Lookup I
+F I 0x10000252 cachedProtectionDomain 0x10000244 java/lang/invoke/MethodHandles$Lookup Ljava/security/ProtectionDomain;
+F S 0x10000253 IMPL_LOOKUP 0x10000244 java/lang/invoke/MethodHandles$Lookup Ljava/lang/invoke/MethodHandles$Lookup;
+F S 0x10000254 PUBLIC_LOOKUP 0x10000244 java/lang/invoke/MethodHandles$Lookup Ljava/lang/invoke/MethodHandles$Lookup;
+F S 0x10000255 LOOKASIDE_TABLE 0x10000244 java/lang/invoke/MethodHandles$Lookup Ljava/util/concurrent/ConcurrentHashMap;
+F S 0x10000256 $assertionsDisabled 0x10000244 java/lang/invoke/MethodHandles$Lookup Z
+C 0x10000257 java/util/HashMap$EntrySet 0x0
+F I 0x10000258 this$0 0x10000257 java/util/HashMap$EntrySet Ljava/util/HashMap;
+C 0x10000259 sun/nio/cs/StandardCharsets 0x0
+F S 0x1000025a aliases_SJIS 0x10000259 sun/nio/cs/StandardCharsets [Ljava/lang/String;
+F S 0x1000025b aliases_MS932 0x10000259 sun/nio/cs/StandardCharsets [Ljava/lang/String;
+F I 0x1000025c classMap 0x10000259 sun/nio/cs/StandardCharsets Ljava/util/Map;
+F I 0x1000025d aliasMap 0x10000259 sun/nio/cs/StandardCharsets Ljava/util/Map;
+F I 0x1000025e cache 0x10000259 sun/nio/cs/StandardCharsets Ljava/util/Map;
+F S 0x1000025f packagePrefix 0x10000259 sun/nio/cs/StandardCharsets Ljava/lang/String;
+C 0x10000260 java/lang/Terminator$1 0x10000000
+C 0x10000261 jdk/internal/module/ModulePatcher 0x10000000
+F S 0x10000262 JLMA 0x10000261 jdk/internal/module/ModulePatcher Ljdk/internal/access/JavaLangModuleAccess;
+F I 0x10000263 map 0x10000261 jdk/internal/module/ModulePatcher Ljava/util/Map;
+C 0x10000264 jdk/internal/module/ModuleLoaderMap$Mapper 0x10000000
+F S 0x10000265 PLATFORM_CLASSLOADER 0x10000264 jdk/internal/module/ModuleLoaderMap$Mapper Ljava/lang/ClassLoader;
+F S 0x10000266 APP_CLASSLOADER 0x10000264 jdk/internal/module/ModuleLoaderMap$Mapper Ljava/lang/ClassLoader;
+F S 0x10000267 PLATFORM_LOADER_INDEX 0x10000264 jdk/internal/module/ModuleLoaderMap$Mapper Ljava/lang/Integer;
+F S 0x10000268 APP_LOADER_INDEX 0x10000264 jdk/internal/module/ModuleLoaderMap$Mapper Ljava/lang/Integer;
+F I 0x10000269 map 0x10000264 jdk/internal/module/ModuleLoaderMap$Mapper Ljava/util/Map;
+C 0x1000026a jdk/internal/module/SystemModuleFinders$SystemModuleFinder 0x10000000
+F I 0x1000026b mrefs 0x1000026a jdk/internal/module/SystemModuleFinders$SystemModuleFinder Ljava/util/Set;
+F I 0x1000026c nameToModule 0x1000026a jdk/internal/module/SystemModuleFinders$SystemModuleFinder Ljava/util/Map;
+C 0x1000026d java/util/concurrent/CopyOnWriteArrayList 0x10000000
+F S 0x1000026e serialVersionUID 0x1000026d java/util/concurrent/CopyOnWriteArrayList J
+F I 0x1000026f lock 0x1000026d java/util/concurrent/CopyOnWriteArrayList Ljava/lang/Object;
+F I 0x10000270 array 0x1000026d java/util/concurrent/CopyOnWriteArrayList [Ljava/lang/Object;
+C 0x10000271 jdk/internal/module/ServicesCatalog$ServiceProvider 0x10000000
+F I 0x10000272 module 0x10000271 jdk/internal/module/ServicesCatalog$ServiceProvider Ljava/lang/Module;
+F I 0x10000273 providerName 0x10000271 jdk/internal/module/ServicesCatalog$ServiceProvider Ljava/lang/String;
+F I 0x10000274 this$0 0x10000271 jdk/internal/module/ServicesCatalog$ServiceProvider Ljdk/internal/module/ServicesCatalog;
+C 0x10000275 java/util/Collections$SetFromMap 0x0
+F I 0x10000276 m 0x10000275 java/util/Collections$SetFromMap Ljava/util/Map;
+F I 0x10000277 s 0x10000275 java/util/Collections$SetFromMap Ljava/util/Set;
+F S 0x10000278 serialVersionUID 0x10000275 java/util/Collections$SetFromMap J
+C 0x10000279 java/util/WeakHashMap$KeySet 0x0
+F I 0x1000027a this$0 0x10000279 java/util/WeakHashMap$KeySet Ljava/util/WeakHashMap;
+C 0x1000027b java/lang/invoke/StringConcatFactory$3 0x10000000
+C 0x1000027c java/lang/invoke/StringConcatFactory$2 0x10000000
+C 0x1000027d java/lang/invoke/StringConcatFactory$1 0x10000000
+I 0x3 java/lang/Readable
+N 0x4a 0x3 java/lang/Readable read (Ljava/nio/CharBuffer;)I I
+E 0x3 java/lang/Readable
+C 0x4 java/lang/Module$ReflectionData 0x10000000
+F S 0x37 reads 0x4 java/lang/Module$ReflectionData Ljava/lang/WeakPairMap;
+F S 0x38 exports 0x4 java/lang/Module$ReflectionData Ljava/lang/WeakPairMap;
+F S 0x39 uses 0x4 java/lang/Module$ReflectionData Ljava/lang/WeakPairMap;
+N 0x4b 0x4 java/lang/Module$ReflectionData <init> ()V I
+N 0x4c 0x4 java/lang/Module$ReflectionData <clinit> ()V S
+S 0x4c 0x4 0x1 Ljava/lang/WeakPairMap; 0
+S 0x4c 0x4 0x2 Ljava/lang/WeakPairMap; 0
+S 0x4c 0x4 0x3 Ljava/lang/WeakPairMap; 0
+E 0x4 java/lang/Module$ReflectionData
+C 0x5 java/lang/WeakPairMap 0x10000000
+F I 0x3a map 0x5 java/lang/WeakPairMap Ljava/util/concurrent/ConcurrentHashMap;
+F I 0x3b queue 0x5 java/lang/WeakPairMap Ljava/lang/ref/ReferenceQueue;
+N 0x4d 0x5 java/lang/WeakPairMap <init> ()V I
+S 0x4d 0x5 0x4 Ljava/util/concurrent/ConcurrentHashMap; 0
+S 0x4d 0x5 0x5 Ljava/lang/ref/ReferenceQueue; 0
+N 0x4e 0x5 java/lang/WeakPairMap containsKeyPair (Ljava/lang/Object;Ljava/lang/Object;)Z I
+N 0x4f 0x5 java/lang/WeakPairMap get (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; I
+N 0x50 0x5 java/lang/WeakPairMap put (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; I
+N 0x51 0x5 java/lang/WeakPairMap putIfAbsent (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; I
+N 0x52 0x5 java/lang/WeakPairMap computeIfAbsent (Ljava/lang/Object;Ljava/lang/Object;Ljava/util/function/BiFunction;)Ljava/lang/Object; I
+N 0x53 0x5 java/lang/WeakPairMap values ()Ljava/util/Collection; I
+N 0x54 0x5 java/lang/WeakPairMap expungeStaleAssociations ()V I
+N 0x55 0x5 java/lang/WeakPairMap lambda$computeIfAbsent$0 (Ljava/util/function/BiFunction;Ljava/lang/WeakPairMap$Pair;)Ljava/lang/Object; S
+E 0x5 java/lang/WeakPairMap
+C 0x7 java/lang/LinkageError
+C 0x6 java/lang/ClassFormatError 0x7
+F S 0x3c serialVersionUID 0x6 java/lang/ClassFormatError J
+N 0x56 0x6 java/lang/ClassFormatError <init> ()V I
+N 0x57 0x6 java/lang/ClassFormatError <init> (Ljava/lang/String;)V I
+E 0x6 java/lang/ClassFormatError
+I 0x9 java/lang/Comparable
+I 0xa java/lang/Appendable
+I 0xb java/lang/CharSequence
+C 0x8 java/nio/CharBuffer 0x1000016b I:0x9 I:0xa I:0xb I:0x3
+F I 0x3d hb 0x8 java/nio/CharBuffer [C
+F I 0x3e offset 0x8 java/nio/CharBuffer I
+F I 0x3f isReadOnly 0x8 java/nio/CharBuffer Z
+F S 0x40 $assertionsDisabled 0x8 java/nio/CharBuffer Z
+N 0x58 0x8 java/nio/CharBuffer <init> (IIII[CILjdk/internal/access/foreign/MemorySegmentProxy;)V I
+N 0x59 0x8 java/nio/CharBuffer <init> (IIIILjdk/internal/access/foreign/MemorySegmentProxy;)V I
+N 0x5a 0x8 java/nio/CharBuffer <init> ([CJILjdk/internal/access/foreign/MemorySegmentProxy;)V I
+N 0x5b 0x8 java/nio/CharBuffer base ()Ljava/lang/Object; I
+N 0x5c 0x8 java/nio/CharBuffer allocate (I)Ljava/nio/CharBuffer; S
+S 0x5c 0x8 0x6 Ljava/nio/HeapCharBuffer; 0
+N 0x5d 0x8 java/nio/CharBuffer wrap ([CII)Ljava/nio/CharBuffer; S
+S 0x5d 0x8 0x7 Ljava/nio/HeapCharBuffer; 0
+S 0x5d 0x8 0x8 Ljava/lang/IndexOutOfBoundsException; 0
+N 0x5e 0x8 java/nio/CharBuffer wrap ([C)Ljava/nio/CharBuffer; S
+N 0x5f 0x8 java/nio/CharBuffer read (Ljava/nio/CharBuffer;)I I
+S 0x5f 0x8 0x9 Ljava/lang/AssertionError; 0
+S 0x5f 0x8 0xa Ljava/lang/AssertionError; 0
+N 0x60 0x8 java/nio/CharBuffer wrap (Ljava/lang/CharSequence;II)Ljava/nio/CharBuffer; S
+S 0x60 0x8 0xb Ljava/nio/StringCharBuffer; 0
+S 0x60 0x8 0xc Ljava/lang/IndexOutOfBoundsException; 0
+N 0x61 0x8 java/nio/CharBuffer wrap (Ljava/lang/CharSequence;)Ljava/nio/CharBuffer; S
+N 0x62 0x8 java/nio/CharBuffer slice ()Ljava/nio/CharBuffer; I
+N 0x63 0x8 java/nio/CharBuffer slice (II)Ljava/nio/CharBuffer; I
+N 0x64 0x8 java/nio/CharBuffer duplicate ()Ljava/nio/CharBuffer; I
+N 0x65 0x8 java/nio/CharBuffer asReadOnlyBuffer ()Ljava/nio/CharBuffer; I
+N 0x66 0x8 java/nio/CharBuffer get ()C I
+N 0x67 0x8 java/nio/CharBuffer put (C)Ljava/nio/CharBuffer; I
+N 0x68 0x8 java/nio/CharBuffer get (I)C I
+N 0x69 0x8 java/nio/CharBuffer getUnchecked (I)C I
+N 0x6a 0x8 java/nio/CharBuffer put (IC)Ljava/nio/CharBuffer; I
+N 0x6b 0x8 java/nio/CharBuffer get ([CII)Ljava/nio/CharBuffer; I
+S 0x6b 0x8 0xd Ljava/nio/BufferUnderflowException; 0
+N 0x6c 0x8 java/nio/CharBuffer get ([C)Ljava/nio/CharBuffer; I
+N 0x6d 0x8 java/nio/CharBuffer get (I[CII)Ljava/nio/CharBuffer; I
+N 0x6e 0x8 java/nio/CharBuffer get (I[C)Ljava/nio/CharBuffer; I
+N 0x6f 0x8 java/nio/CharBuffer put (Ljava/nio/CharBuffer;)Ljava/nio/CharBuffer; I
+S 0x6f 0x8 0xe Ljava/nio/ReadOnlyBufferException; 0
+S 0x6f 0x8 0xf Ljava/nio/BufferOverflowException; 0
+N 0x70 0x8 java/nio/CharBuffer put (ILjava/nio/CharBuffer;II)Ljava/nio/CharBuffer; I
+S 0x70 0x8 0x10 Ljava/nio/ReadOnlyBufferException; 0
+N 0x71 0x8 java/nio/CharBuffer putBuffer (ILjava/nio/CharBuffer;II)V I
+S 0x71 0x8 0x11 Ljava/lang/AssertionError; 0
+S 0x71 0x8 0x12 Ljava/lang/AssertionError; 0
+N 0x72 0x8 java/nio/CharBuffer put ([CII)Ljava/nio/CharBuffer; I
+S 0x72 0x8 0x13 Ljava/nio/BufferOverflowException; 0
+N 0x73 0x8 java/nio/CharBuffer put ([C)Ljava/nio/CharBuffer; I
+N 0x74 0x8 java/nio/CharBuffer put (I[CII)Ljava/nio/CharBuffer; I
+S 0x74 0x8 0x14 Ljava/nio/ReadOnlyBufferException; 0
+N 0x75 0x8 java/nio/CharBuffer put (I[C)Ljava/nio/CharBuffer; I
+N 0x76 0x8 java/nio/CharBuffer put (Ljava/lang/String;II)Ljava/nio/CharBuffer; I
+S 0x76 0x8 0x15 Ljava/nio/ReadOnlyBufferException; 0
+S 0x76 0x8 0x16 Ljava/nio/BufferOverflowException; 0
+N 0x77 0x8 java/nio/CharBuffer put (Ljava/lang/String;)Ljava/nio/CharBuffer; I
+N 0x78 0x8 java/nio/CharBuffer hasArray ()Z I
+N 0x79 0x8 java/nio/CharBuffer array ()[C I
+S 0x79 0x8 0x17 Ljava/lang/UnsupportedOperationException; 0
+S 0x79 0x8 0x18 Ljava/nio/ReadOnlyBufferException; 0
+N 0x7a 0x8 java/nio/CharBuffer arrayOffset ()I I
+S 0x7a 0x8 0x19 Ljava/lang/UnsupportedOperationException; 0
+S 0x7a 0x8 0x1a Ljava/nio/ReadOnlyBufferException; 0
+N 0x7b 0x8 java/nio/CharBuffer position (I)Ljava/nio/CharBuffer; I
+N 0x7c 0x8 java/nio/CharBuffer limit (I)Ljava/nio/CharBuffer; I
+N 0x7d 0x8 java/nio/CharBuffer mark ()Ljava/nio/CharBuffer; I
+N 0x7e 0x8 java/nio/CharBuffer reset ()Ljava/nio/CharBuffer; I
+N 0x7f 0x8 java/nio/CharBuffer clear ()Ljava/nio/CharBuffer; I
+N 0x80 0x8 java/nio/CharBuffer flip ()Ljava/nio/CharBuffer; I
+N 0x81 0x8 java/nio/CharBuffer rewind ()Ljava/nio/CharBuffer; I
+N 0x82 0x8 java/nio/CharBuffer compact ()Ljava/nio/CharBuffer; I
+N 0x83 0x8 java/nio/CharBuffer isDirect ()Z I
+N 0x84 0x8 java/nio/CharBuffer isAddressable ()Z I
+N 0x85 0x8 java/nio/CharBuffer hashCode ()I I
+N 0x86 0x8 java/nio/CharBuffer equals (Ljava/lang/Object;)Z I
+N 0x87 0x8 java/nio/CharBuffer compareTo (Ljava/nio/CharBuffer;)I I
+N 0x88 0x8 java/nio/CharBuffer compare (CC)I S
+N 0x89 0x8 java/nio/CharBuffer mismatch (Ljava/nio/CharBuffer;)I I
+N 0x8a 0x8 java/nio/CharBuffer toString ()Ljava/lang/String; I
+N 0x8b 0x8 java/nio/CharBuffer toString (II)Ljava/lang/String; I
+N 0x8c 0x8 java/nio/CharBuffer length ()I I
+N 0x8d 0x8 java/nio/CharBuffer isEmpty ()Z I
+N 0x8e 0x8 java/nio/CharBuffer charAt (I)C I
+N 0x8f 0x8 java/nio/CharBuffer subSequence (II)Ljava/nio/CharBuffer; I
+N 0x90 0x8 java/nio/CharBuffer append (Ljava/lang/CharSequence;)Ljava/nio/CharBuffer; I
+N 0x91 0x8 java/nio/CharBuffer append (Ljava/lang/CharSequence;II)Ljava/nio/CharBuffer; I
+N 0x92 0x8 java/nio/CharBuffer append (C)Ljava/nio/CharBuffer; I
+N 0x93 0x8 java/nio/CharBuffer order ()Ljava/nio/ByteOrder; I
+N 0x94 0x8 java/nio/CharBuffer charRegionOrder ()Ljava/nio/ByteOrder; I
+N 0x95 0x8 java/nio/CharBuffer chars ()Ljava/util/stream/IntStream; I
+N 0x96 0x8 java/nio/CharBuffer duplicate ()Ljava/nio/Buffer; I
+N 0x97 0x8 java/nio/CharBuffer slice (II)Ljava/nio/Buffer; I
+N 0x98 0x8 java/nio/CharBuffer slice ()Ljava/nio/Buffer; I
+N 0x99 0x8 java/nio/CharBuffer array ()Ljava/lang/Object; I
+N 0x9a 0x8 java/nio/CharBuffer rewind ()Ljava/nio/Buffer; I
+N 0x9b 0x8 java/nio/CharBuffer flip ()Ljava/nio/Buffer; I
+N 0x9c 0x8 java/nio/CharBuffer clear ()Ljava/nio/Buffer; I
+N 0x9d 0x8 java/nio/CharBuffer reset ()Ljava/nio/Buffer; I
+N 0x9e 0x8 java/nio/CharBuffer mark ()Ljava/nio/Buffer; I
+N 0x9f 0x8 java/nio/CharBuffer limit (I)Ljava/nio/Buffer; I
+N 0xa0 0x8 java/nio/CharBuffer position (I)Ljava/nio/Buffer; I
+N 0xa1 0x8 java/nio/CharBuffer compareTo (Ljava/lang/Object;)I I
+N 0xa2 0x8 java/nio/CharBuffer append (C)Ljava/lang/Appendable; I
+N 0xa3 0x8 java/nio/CharBuffer append (Ljava/lang/CharSequence;II)Ljava/lang/Appendable; I
+N 0xa4 0x8 java/nio/CharBuffer append (Ljava/lang/CharSequence;)Ljava/lang/Appendable; I
+N 0xa5 0x8 java/nio/CharBuffer subSequence (II)Ljava/lang/CharSequence; I
+N 0xa6 0x8 java/nio/CharBuffer lambda$chars$0 ()Ljava/util/Spliterator$OfInt; I
+S 0xa6 0x8 0x1b Ljava/nio/CharBufferSpliterator; 0
+N 0xa7 0x8 java/nio/CharBuffer <clinit> ()V S
+E 0x8 java/nio/CharBuffer
+C 0xd java/io/IOException
+C 0xc java/io/InterruptedIOException 0xd
+F S 0x41 serialVersionUID 0xc java/io/InterruptedIOException J
+F I 0x42 bytesTransferred 0xc java/io/InterruptedIOException I
+N 0xa8 0xc java/io/InterruptedIOException <init> ()V I
+N 0xa9 0xc java/io/InterruptedIOException <init> (Ljava/lang/String;)V I
+E 0xc java/io/InterruptedIOException
+C 0xe java/lang/Exception
+C 0xd java/io/IOException 0xe
+F S 0x43 serialVersionUID 0xd java/io/IOException J
+N 0xaa 0xd java/io/IOException <init> ()V I
+N 0xab 0xd java/io/IOException <init> (Ljava/lang/String;)V I
+N 0xac 0xd java/io/IOException <init> (Ljava/lang/String;Ljava/lang/Throwable;)V I
+N 0xad 0xd java/io/IOException <init> (Ljava/lang/Throwable;)V I
+E 0xd java/io/IOException
+C 0xf java/lang/StringCoding 0x10000000
+F S 0x44 decoder 0xf java/lang/StringCoding Ljava/lang/ThreadLocal;
+F S 0x45 encoder 0xf java/lang/StringCoding Ljava/lang/ThreadLocal;
+F S 0x46 ISO_8859_1 0xf java/lang/StringCoding Ljava/nio/charset/Charset;
+F S 0x47 US_ASCII 0xf java/lang/StringCoding Ljava/nio/charset/Charset;
+F S 0x48 UTF_8 0xf java/lang/StringCoding Ljava/nio/charset/Charset;
+F S 0x49 resultCached 0xf java/lang/StringCoding Ljava/lang/ThreadLocal;
+F S 0x4a repl 0xf java/lang/StringCoding C
+F S 0x4b $assertionsDisabled 0xf java/lang/StringCoding Z
+N 0xae 0xf java/lang/StringCoding <init> ()V I
+N 0xaf 0xf java/lang/StringCoding deref (Ljava/lang/ThreadLocal;)Ljava/lang/Object; S
+N 0xb0 0xf java/lang/StringCoding set (Ljava/lang/ThreadLocal;Ljava/lang/Object;)V S
+S 0xb0 0xf 0x1c Ljava/lang/ref/SoftReference; 0
+N 0xb1 0xf java/lang/StringCoding safeTrim ([BIZ)[B S
+N 0xb2 0xf java/lang/StringCoding scale (IF)I S
+N 0xb3 0xf java/lang/StringCoding lookupCharset (Ljava/lang/String;)Ljava/nio/charset/Charset; S
+S 0xb3 0xf 0x1d Ljava/lang/Error; 0
+N 0xb4 0xf java/lang/StringCoding hasNegatives ([BII)Z S
+N 0xb5 0xf java/lang/StringCoding decode (Ljava/lang/String;[BII)Ljava/lang/StringCoding$Result; S
+S 0xb5 0xf 0x1e Ljava/lang/StringCoding$StringDecoder; 0
+S 0xb5 0xf 0x1f Ljava/io/UnsupportedEncodingException; 0
+N 0xb6 0xf java/lang/StringCoding decode (Ljava/nio/charset/Charset;[BII)Ljava/lang/StringCoding$Result; S
+S 0xb6 0xf 0x20 B 1
+S 0xb6 0xf 0x21 Ljava/lang/StringCoding$Result; 0
+S 0xb6 0xf 0x22 Ljava/lang/StringCoding$Result; 0
+S 0xb6 0xf 0x23 C 1
+S 0xb6 0xf 0x24 Ljava/lang/StringCoding$Result; 0
+S 0xb6 0xf 0x25 Ljava/lang/Error; 0
+S 0xb6 0xf 0x26 Ljava/lang/StringCoding$Result; 0
+N 0xb7 0xf java/lang/StringCoding decode ([BII)Ljava/lang/StringCoding$Result; S
+S 0xb7 0xf 0x27 Ljava/lang/StringCoding$StringDecoder; 0
+N 0xb8 0xf java/lang/StringCoding encode (Ljava/lang/String;B[B)[B S
+S 0xb8 0xf 0x28 Ljava/lang/StringCoding$StringEncoder; 0
+S 0xb8 0xf 0x29 Ljava/io/UnsupportedEncodingException; 0
+N 0xb9 0xf java/lang/StringCoding encode (Ljava/nio/charset/Charset;B[B)[B S
+S 0xb9 0xf 0x2a B 1
+S 0xb9 0xf 0x2b Ljava/lang/Error; 0
+N 0xba 0xf java/lang/StringCoding encode (B[B)[B S
+S 0xba 0xf 0x2c Ljava/lang/StringCoding$StringEncoder; 0
+N 0xbb 0xf java/lang/StringCoding err (Ljava/lang/String;)V S
+N 0xbc 0xf java/lang/StringCoding $$ET$$err (Ljava/lang/String;)V SN
+N 0xbd 0xf java/lang/StringCoding decodeASCII ([BII)Ljava/lang/StringCoding$Result; S
+S 0xbd 0xf 0x2d B 1
+N 0xbe 0xf java/lang/StringCoding encodeASCII (B[B)[B S
+S 0xbe 0xf 0x2e B 1
+S 0xbe 0xf 0x2f B 1
+N 0xbf 0xf java/lang/StringCoding decodeLatin1 ([BII)Ljava/lang/StringCoding$Result; S
+N 0xc0 0xf java/lang/StringCoding implEncodeISOArray ([BI[BII)I S
+N 0xc1 0xf java/lang/StringCoding encode8859_1 (B[B)[B S
+N 0xc2 0xf java/lang/StringCoding encode8859_1 (B[BZ)[B S
+S 0xc2 0xf 0x30 B 1
+N 0xc3 0xf java/lang/StringCoding isNotContinuation (I)Z S
+N 0xc4 0xf java/lang/StringCoding isMalformed3 (III)Z S
+N 0xc5 0xf java/lang/StringCoding isMalformed3_2 (II)Z S
+N 0xc6 0xf java/lang/StringCoding isMalformed4 (III)Z S
+N 0xc7 0xf java/lang/StringCoding isMalformed4_2 (II)Z S
+N 0xc8 0xf java/lang/StringCoding isMalformed4_3 (I)Z S
+N 0xc9 0xf java/lang/StringCoding malformedN ([BII)I S
+S 0xc9 0xf 0x31 Ljava/lang/AssertionError; 0
+N 0xca 0xf java/lang/StringCoding throwMalformed (II)V S
+S 0xca 0xf 0x32 Ljava/lang/StringBuilder; 0
+S 0xca 0xf 0x33 Ljava/lang/IllegalArgumentException; 0
+S 0xca 0xf 0x34 Ljava/nio/charset/MalformedInputException; 0
+N 0xcb 0xf java/lang/StringCoding throwMalformed ([B)V S
+N 0xcc 0xf java/lang/StringCoding throwUnmappable (II)V S
+S 0xcc 0xf 0x35 Ljava/lang/StringBuilder; 0
+S 0xcc 0xf 0x36 Ljava/lang/IllegalArgumentException; 0
+S 0xcc 0xf 0x37 Ljava/nio/charset/UnmappableCharacterException; 0
+N 0xcd 0xf java/lang/StringCoding throwUnmappable ([B)V S
+N 0xce 0xf java/lang/StringCoding decodeUTF8 ([BIIZ)Ljava/lang/StringCoding$Result; S
+N 0xcf 0xf java/lang/StringCoding decodeUTF8_0 ([BIIZ)Ljava/lang/StringCoding$Result; S
+S 0xcf 0xf 0x38 B 1
+S 0xcf 0xf 0x39 B 1
+S 0xcf 0xf 0x3a B 1
+N 0xd0 0xf java/lang/StringCoding encodeUTF8 (B[BZ)[B S
+S 0xd0 0xf 0x3b B 1
+N 0xd1 0xf java/lang/StringCoding encodeUTF8_UTF16 ([BZ)[B S
+S 0xd1 0xf 0x3c B 1
+N 0xd2 0xf java/lang/StringCoding newStringUTF8NoRepl ([BII)Ljava/lang/String; S
+S 0xd2 0xf 0x3d Ljava/lang/String; 0
+S 0xd2 0xf 0x3e Ljava/lang/String; 0
+N 0xd3 0xf java/lang/StringCoding getBytesUTF8NoRepl (Ljava/lang/String;)[B S
+N 0xd4 0xf java/lang/StringCoding isASCII ([B)Z S
+N 0xd5 0xf java/lang/StringCoding newStringLatin1 ([B)Ljava/lang/String; S
+S 0xd5 0xf 0x3f Ljava/lang/String; 0
+S 0xd5 0xf 0x40 Ljava/lang/String; 0
+N 0xd6 0xf java/lang/StringCoding newStringNoRepl ([BLjava/nio/charset/Charset;)Ljava/lang/String; S
+N 0xd7 0xf java/lang/StringCoding newStringNoRepl1 ([BLjava/nio/charset/Charset;)Ljava/lang/String; S
+S 0xd7 0xf 0x41 Ljava/lang/String; 0
+S 0xd7 0xf 0x42 Ljava/lang/String; 0
+S 0xd7 0xf 0x43 C 1
+S 0xd7 0xf 0x44 Ljava/lang/IllegalArgumentException; 0
+S 0xd7 0xf 0x45 Ljava/lang/String; 0
+N 0xd8 0xf java/lang/StringCoding getBytesNoRepl (Ljava/lang/String;Ljava/nio/charset/Charset;)[B S
+N 0xd9 0xf java/lang/StringCoding getBytesNoRepl1 (Ljava/lang/String;Ljava/nio/charset/Charset;)[B S
+S 0xd9 0xf 0x46 B 1
+S 0xd9 0xf 0x47 Ljava/lang/IllegalArgumentException; 0
+N 0xda 0xf java/lang/StringCoding <clinit> ()V S
+S 0xda 0xf 0x48 Ljava/lang/ThreadLocal; 0
+S 0xda 0xf 0x49 Ljava/lang/ThreadLocal; 0
+S 0xda 0xf 0x4a Ljava/lang/StringCoding$1; 0
+E 0xf java/lang/StringCoding
+C 0x10 java/lang/StringCoding$1 0x10000234
+N 0xdb 0x10 java/lang/StringCoding$1 <init> ()V I
+N 0xdc 0x10 java/lang/StringCoding$1 initialValue ()Ljava/lang/StringCoding$Result; I
+S 0xdc 0x10 0x4b Ljava/lang/StringCoding$Result; 0
+N 0xdd 0x10 java/lang/StringCoding$1 initialValue ()Ljava/lang/Object; I
+E 0x10 java/lang/StringCoding$1
+C 0x11 java/lang/ThreadLocal$ThreadLocalMap 0x10000000
+F S 0x4c INITIAL_CAPACITY 0x11 java/lang/ThreadLocal$ThreadLocalMap I
+F I 0x4d table 0x11 java/lang/ThreadLocal$ThreadLocalMap [Ljava/lang/ThreadLocal$ThreadLocalMap$Entry;
+F I 0x4e size 0x11 java/lang/ThreadLocal$ThreadLocalMap I
+F I 0x4f threshold 0x11 java/lang/ThreadLocal$ThreadLocalMap I
+N 0xde 0x11 java/lang/ThreadLocal$ThreadLocalMap setThreshold (I)V I
+N 0xdf 0x11 java/lang/ThreadLocal$ThreadLocalMap nextIndex (II)I S
+N 0xe0 0x11 java/lang/ThreadLocal$ThreadLocalMap prevIndex (II)I S
+N 0xe1 0x11 java/lang/ThreadLocal$ThreadLocalMap <init> (Ljava/lang/ThreadLocal;Ljava/lang/Object;)V I
+S 0xe1 0x11 0x4c Ljava/lang/ThreadLocal$ThreadLocalMap$Entry; 1
+S 0xe1 0x11 0x4d Ljava/lang/ThreadLocal$ThreadLocalMap$Entry; 0
+N 0xe2 0x11 java/lang/ThreadLocal$ThreadLocalMap <init> (Ljava/lang/ThreadLocal$ThreadLocalMap;)V I
+S 0xe2 0x11 0x4e Ljava/lang/ThreadLocal$ThreadLocalMap$Entry; 1
+S 0xe2 0x11 0x4f Ljava/lang/ThreadLocal$ThreadLocalMap$Entry; 0
+N 0xe3 0x11 java/lang/ThreadLocal$ThreadLocalMap getEntry (Ljava/lang/ThreadLocal;)Ljava/lang/ThreadLocal$ThreadLocalMap$Entry; I
+N 0xe4 0x11 java/lang/ThreadLocal$ThreadLocalMap getEntryAfterMiss (Ljava/lang/ThreadLocal;ILjava/lang/ThreadLocal$ThreadLocalMap$Entry;)Ljava/lang/ThreadLocal$ThreadLocalMap$Entry; I
+N 0xe5 0x11 java/lang/ThreadLocal$ThreadLocalMap set (Ljava/lang/ThreadLocal;Ljava/lang/Object;)V I
+C 0x12 java/lang/ThreadLocal$ThreadLocalMap$Entry
+F I 0x50 value 0x12 java/lang/ThreadLocal$ThreadLocalMap$Entry Ljava/lang/Object;
+S 0xe5 0x11 0x50 Ljava/lang/ThreadLocal$ThreadLocalMap$Entry; 0
+N 0xe6 0x11 java/lang/ThreadLocal$ThreadLocalMap remove (Ljava/lang/ThreadLocal;)V I
+N 0xe7 0x11 java/lang/ThreadLocal$ThreadLocalMap replaceStaleEntry (Ljava/lang/ThreadLocal;Ljava/lang/Object;I)V I
+S 0xe7 0x11 0x51 Ljava/lang/ThreadLocal$ThreadLocalMap$Entry; 0
+N 0xe8 0x11 java/lang/ThreadLocal$ThreadLocalMap expungeStaleEntry (I)I I
+N 0xe9 0x11 java/lang/ThreadLocal$ThreadLocalMap cleanSomeSlots (II)Z I
+N 0xea 0x11 java/lang/ThreadLocal$ThreadLocalMap rehash ()V I
+N 0xeb 0x11 java/lang/ThreadLocal$ThreadLocalMap resize ()V I
+S 0xeb 0x11 0x52 Ljava/lang/ThreadLocal$ThreadLocalMap$Entry; 1
+N 0xec 0x11 java/lang/ThreadLocal$ThreadLocalMap expungeStaleEntries ()V I
+E 0x11 java/lang/ThreadLocal$ThreadLocalMap
+C 0x13 java/lang/ref/WeakReference
+C 0x12 java/lang/ThreadLocal$ThreadLocalMap$Entry 0x13
+N 0xed 0x12 java/lang/ThreadLocal$ThreadLocalMap$Entry <init> (Ljava/lang/ThreadLocal;Ljava/lang/Object;)V I
+E 0x12 java/lang/ThreadLocal$ThreadLocalMap$Entry
+C 0x15 java/lang/IncompatibleClassChangeError
+C 0x14 java/lang/IllegalAccessError 0x15
+F S 0x51 serialVersionUID 0x14 java/lang/IllegalAccessError J
+N 0xee 0x14 java/lang/IllegalAccessError <init> ()V I
+N 0xef 0x14 java/lang/IllegalAccessError <init> (Ljava/lang/String;)V I
+E 0x14 java/lang/IllegalAccessError
+C 0x15 java/lang/IncompatibleClassChangeError 0x7
+F S 0x52 serialVersionUID 0x15 java/lang/IncompatibleClassChangeError J
+N 0xf0 0x15 java/lang/IncompatibleClassChangeError <init> ()V I
+N 0xf1 0x15 java/lang/IncompatibleClassChangeError <init> (Ljava/lang/String;)V I
+E 0x15 java/lang/IncompatibleClassChangeError
+C 0x16 java/io/UnsupportedEncodingException 0xd
+F S 0x53 serialVersionUID 0x16 java/io/UnsupportedEncodingException J
+N 0xf2 0x16 java/io/UnsupportedEncodingException <init> ()V I
+N 0xf3 0x16 java/io/UnsupportedEncodingException <init> (Ljava/lang/String;)V I
+E 0x16 java/io/UnsupportedEncodingException
+C 0x18 java/lang/Throwable$PrintStreamOrWriter
+C 0x17 java/lang/Throwable$WrappedPrintStream 0x18
+F I 0x54 printStream 0x17 java/lang/Throwable$WrappedPrintStream Ljava/io/PrintStream;
+N 0xf4 0x17 java/lang/Throwable$WrappedPrintStream <init> (Ljava/io/PrintStream;)V I
+N 0xf5 0x17 java/lang/Throwable$WrappedPrintStream lock ()Ljava/lang/Object; I
+N 0xf6 0x17 java/lang/Throwable$WrappedPrintStream println (Ljava/lang/Object;)V I
+E 0x17 java/lang/Throwable$WrappedPrintStream
+C 0x18 java/lang/Throwable$PrintStreamOrWriter 0x10000000
+N 0xf7 0x18 java/lang/Throwable$PrintStreamOrWriter <init> ()V I
+N 0xf8 0x18 java/lang/Throwable$PrintStreamOrWriter lock ()Ljava/lang/Object; I
+N 0xf9 0x18 java/lang/Throwable$PrintStreamOrWriter println (Ljava/lang/Object;)V I
+E 0x18 java/lang/Throwable$PrintStreamOrWriter
+C 0x19 java/lang/Shutdown 0x10000000
+F S 0x55 MAX_SYSTEM_HOOKS 0x19 java/lang/Shutdown I
+F S 0x56 hooks 0x19 java/lang/Shutdown [Ljava/lang/Runnable;
+F S 0x57 currentRunningHook 0x19 java/lang/Shutdown I
+F S 0x58 lock 0x19 java/lang/Shutdown Ljava/lang/Object;
+F S 0x59 haltLock 0x19 java/lang/Shutdown Ljava/lang/Object;
+N 0xfa 0x19 java/lang/Shutdown <init> ()V I
+N 0xfb 0x19 java/lang/Shutdown add (IZLjava/lang/Runnable;)V S
+S 0xfb 0x19 0x53 Ljava/lang/IllegalArgumentException; 0
+S 0xfb 0x19 0x54 Ljava/lang/StringBuilder; 0
+S 0xfb 0x19 0x55 Ljava/lang/InternalError; 0
+S 0xfb 0x19 0x56 Ljava/lang/StringBuilder; 0
+S 0xfb 0x19 0x57 Ljava/lang/IllegalStateException; 0
+S 0xfb 0x19 0x58 Ljava/lang/IllegalStateException; 0
+N 0xfc 0x19 java/lang/Shutdown runHooks ()V S
+N 0xfd 0x19 java/lang/Shutdown beforeHalt ()V S
+N 0xfe 0x19 java/lang/Shutdown $$ET$$beforeHalt ()V SN
+N 0xff 0x19 java/lang/Shutdown halt (I)V S
+N 0x100 0x19 java/lang/Shutdown halt0 (I)V S
+N 0x101 0x19 java/lang/Shutdown $$ET$$halt0 (I)V SN
+N 0x102 0x19 java/lang/Shutdown exit (I)V S
+N 0x103 0x19 java/lang/Shutdown shutdown ()V S
+N 0x104 0x19 java/lang/Shutdown <clinit> ()V S
+S 0x104 0x19 0x59 Ljava/lang/Runnable; 1
+S 0x104 0x19 0x5a Ljava/lang/Shutdown$Lock; 0
+S 0x104 0x19 0x5b Ljava/lang/Shutdown$Lock; 0
+E 0x19 java/lang/Shutdown
+C 0x1a java/lang/Shutdown$Lock 0x10000000
+N 0x105 0x1a java/lang/Shutdown$Lock <init> ()V I
+E 0x1a java/lang/Shutdown$Lock
+C 0x1b java/lang/NoSuchMethodError 0x15
+F S 0x5a serialVersionUID 0x1b java/lang/NoSuchMethodError J
+N 0x106 0x1b java/lang/NoSuchMethodError <init> ()V I
+N 0x107 0x1b java/lang/NoSuchMethodError <init> (Ljava/lang/String;)V I
+E 0x1b java/lang/NoSuchMethodError

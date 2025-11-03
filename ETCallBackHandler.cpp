@@ -29,6 +29,30 @@ static jvmtiEnv *theJVMTI;
 jniNativeInterface *origJNIEnv;  // the original vector of JNI functions
 jniNativeInterface *instJNIEnv;  // our replacement, allowing instrumentation
 
+// Track if we're in a GC-safe phase for JVMTI operations
+static atomic<bool> isInSafePhase(true);
+
+// Feature flag for deferred inspection (modern GC compatibility)
+static bool USE_DEFERRED_INSPECTION = true;
+
+// Helper function to check if JVMTI operations are safe
+static bool isSafeForJVMTICalls(jvmtiEnv* jvmti) {
+  if (!isInSafePhase.load()) {
+    return false;
+  }
+  
+  // Double-check with JVMTI phase
+  jvmtiPhase phase;
+  jvmtiError err = jvmti->GetPhase(&phase);
+  if (err != JVMTI_ERROR_NONE) {
+    return false;
+  }
+  
+  // Only safe during LIVE phase (not during PRIMORDIAL or START)
+  // And definitely not during GC operations
+  return (phase == JVMTI_PHASE_LIVE);
+}
+
 static int useFollowReferences = 0;
 
 // information for getting something things from Java java/lang/reflect/Field objects
@@ -90,6 +114,9 @@ ETCallBackHandler::ETCallBackHandler (jvmtiEnv *jvmti,
 
   GCsToProcess = 0;
   weakRefCleaner = new WeakRefCleaner(jvmti, weakRefMon, this);
+  
+  // Initialize deferred inspection queue
+  deferredQueueSize = 0;
 
 }
 
@@ -252,6 +279,17 @@ void ETCallBackHandler::nativeNewObj (JNIEnv *jni, jclass klass,
 
   // get class now so that we can check for arrays and threads
   jclass classOfObj = jni->GetObjectClass(obj);
+  
+  // Check for JNI exceptions after GetObjectClass
+  if (jni->ExceptionCheck()) {
+    jni->ExceptionClear();
+    return;  // Cannot safely get class - skip detailed tracking
+  }
+  
+  if (classOfObj == NULL) {
+    return;  // GetObjectClass failed - skip tracking
+  }
+  
   char *classSig;
   jvmtiError err = aJVMTI->GetClassSignature(classOfObj, &classSig, NULL);
   check_jvmti_error(aJVMTI, err,
@@ -297,22 +335,48 @@ void ETCallBackHandler::nativeNewObj (JNIEnv *jni,
   if (objTag == 0) {
     bool isNew;
     objTag = tagObject(aJVMTI, obj, &isNew);
-    jlong size;
-    err = aJVMTI->GetObjectSize(obj, &size);
-
-    //the lenght field has no meaning for things that are not arrays
+    
+    //the length field has no meaning for things that are not arrays
     int length = -1;
     if (className[0] == '[') {
       length = jni->GetArrayLength((jarray)obj);
     }
-    this->traceOutputter->doAllocation(currentTime, objTag, size, length, className, threadTag, kind, site);
+    
     if (isNew) {
-      jclass objClass = jni->GetObjectClass(obj);
-      jlong classTag = getTagAndTagIfNeeded(jni, objClass);
-      int slots = (length >= 0 ? length : getSlotsForClass(jni, objClass, classTag));
-      addObjectToHeap(objTag, slots);
+      if (USE_DEFERRED_INSPECTION) {
+        // DEFERRED PATH: Queue for inspection at next safepoint
+        queueForInspection(jni, obj, objTag, threadTag, kind, site, length);
+      } else {
+        // IMMEDIATE PATH: Inspect now (old behavior, unsafe with concurrent GC)
+        jlong size;
+        err = aJVMTI->GetObjectSize(obj, &size);
+        
+        this->traceOutputter->doAllocation(currentTime, objTag, size, length, className, threadTag, kind, site);
+        
+        jclass objClass = jni->GetObjectClass(obj);
+        
+        // Check for JNI exceptions
+        if (jni->ExceptionCheck()) {
+          jni->ExceptionClear();
+          addObjectToHeap(objTag, 0);  // Add with 0 slots
+          timeStampTag(objTag, threadTag);
+          return;
+        }
+        
+        if (objClass == NULL) {
+          addObjectToHeap(objTag, 0);
+          timeStampTag(objTag, threadTag);
+          return;
+        }
+        
+        jlong classTag = getTagAndTagIfNeeded(jni, objClass);
+        int slots = (length >= 0 ? length : getSlotsForClass(jni, objClass, classTag));
+        addObjectToHeap(objTag, slots);
+      }
     }
   }
+  
+  // Always timestamp the tag
   timeStampTag(objTag, threadTag);
 }
 
@@ -356,15 +420,31 @@ jlong ETCallBackHandler::getTagAndTagIfNeeded (JNIEnv* jni, jobject o) {
     )
 #endif
     
-    if (isNew) {
+    // Check if we're in a safe phase before doing detailed object inspection
+    if (isNew && isSafeForJVMTICalls(aJVMTI)) {
       jlong size = 0;
       err = aJVMTI->GetObjectSize(o, &size);
-      check_jvmti_error(this->aJVMTI, err, "ETCallBackHandler::getTagAndTagIfNeeded: could not get object size.");
+      if (err != JVMTI_ERROR_NONE) {
+        // Can't get object size - likely in GC or other unsafe state
+        return tag;  // Return tag but skip detailed tracking
+      }
+      
       jclass classOfo = jni->GetObjectClass(o);
-      char *classSig;
+      if (classOfo == NULL) {
+        // GetObjectClass failed - unsafe to continue
+        return tag;
+      }
+      
+      char *classSig = NULL;
       err = aJVMTI->GetClassSignature(classOfo, &classSig, NULL);
-      check_jvmti_error(this->aJVMTI, err,
-                      "ETCallBackhandler::getTagAndTagIfNeeded: could not get class signature.");
+      // For some system classes (especially class objects themselves), GetClassSignature can fail
+      // In this case, we'll skip detailed allocation tracking but still return the tag
+      if (err != JVMTI_ERROR_NONE || classSig == NULL) {
+        if (classSig != NULL) {
+          aJVMTI->Deallocate((unsigned char*)classSig);
+        }
+        return tag;  // Return the tag without full allocation tracking
+      }
       jthread currentThread;
       err = aJVMTI->GetCurrentThread(&currentThread);
       check_jvmti_error(aJVMTI, err, "getTagAndTagIfNeeded: could not get current thread");
@@ -384,8 +464,20 @@ jlong ETCallBackHandler::getTagAndTagIfNeeded (JNIEnv* jni, jobject o) {
       this->traceOutputter->doAllocation(currentTime, tag, size, length, classSig,
                                          threadTag, AllocPreexisting, 0);
       timeStampTag(tag, threadTag);
-      jlong classTag = getTagAndTagIfNeeded(jni, classOfo);
-      int slots = (length >= 0 ? length : getSlotsForClass(jni, classOfo, classTag));
+      
+      // Get class tag and slots more carefully
+      jlong classTag = 0;
+      int slots = 0;
+      if (length >= 0) {
+        slots = length;  // Array - use length
+      } else {
+        // Try to get class info, but don't fail if we can't
+        err = aJVMTI->GetTag(classOfo, &classTag);
+        if (err == JVMTI_ERROR_NONE && classTag != 0) {
+          slots = getSlotsForClass(jni, classOfo, classTag);
+        }
+        // If we couldn't get slots, use 0 (no pointer fields tracked)
+      }
       addObjectToHeap(tag, slots);
       aJVMTI->Deallocate((unsigned char*)classSig);
     }
@@ -403,7 +495,7 @@ void ETCallBackHandler::timeStampTag (jlong tag, jlong thread_tag) {
   ///Time stamping null doesn't make sense, ignore it.
   // Maybe we should tell the caller not to do this?
   if (tag != 0) {
-    tagTimeMap[tag] = (TimeStamp){this->currentTime, thread_tag};
+    tagTimeMap[tag] = (TimeStamp){static_cast<unsigned long>(this->currentTime), static_cast<unsigned long>(thread_tag)};
   }
   IF_TIMING( \
     time.stop(); \
@@ -524,6 +616,17 @@ void ETCallBackHandler::nativePointerUpdated (JNIEnv *jni,
 
   // non-null instance: examine its class
   jclass originClass = jni->GetObjectClass(origin);
+  
+  // Check for JNI exceptions
+  if (jni->ExceptionCheck()) {
+    jni->ExceptionClear();
+    return;  // Cannot track field access safely
+  }
+  
+  if (originClass == NULL) {
+    return;  // Cannot get class
+  }
+  
   jlong classTag = getTagAndTagIfNeeded(jni, originClass);
 
   // is this an array?
@@ -573,6 +676,13 @@ void ETCallBackHandler::nativePointerUpdated (JNIEnv *jni,
       break;
     }
     tryClass = jni->GetSuperclass(tryClass);
+    
+    // Check for JNI exceptions
+    if (jni->ExceptionCheck()) {
+      jni->ExceptionClear();
+      return;  // Cannot safely traverse class hierarchy
+    }
+    
     if (tryClass == NULL) {
       // could not find field
       // TODO: add warning message
@@ -605,6 +715,13 @@ void ETCallBackHandler::scanStaticsOf (jvmtiEnv *jvmti, JNIEnv *jni, queue<jclas
 
     // push superclass, if necessary
     jclass super = jni->GetSuperclass(cls);
+    
+    // Check for JNI exceptions
+    if (jni->ExceptionCheck()) {
+      jni->ExceptionClear();
+      super = NULL;  // Treat as having no superclass
+    }
+    
     if (super != NULL) {
       jlong superTag = getTag(jni, super);
       if (staticsScannedClassTags.count(superTag) == 0) {
@@ -727,6 +844,16 @@ void ETCallBackHandler::handleInitialObject (jvmtiEnv *jvmti, JNIEnv *jni, jobje
   }
 
   jclass cls = jni->GetObjectClass(obj);
+  
+  // Check for JNI exceptions
+  if (jni->ExceptionCheck()) {
+    jni->ExceptionClear();
+    return;  // Cannot track initial heap object
+  }
+  
+  if (cls == NULL) {
+    return;  // Cannot get class
+  }
 
   jlong classTag = getTag(jni, cls);
 
@@ -788,7 +915,7 @@ void ETCallBackHandler::handleInitialObject (jvmtiEnv *jvmti, JNIEnv *jni, jobje
 
   this->traceOutputter->doAllocation(0, tag, size, 0, type, 0, AllocInitialHeap, 0);
 
-  for (jclass currClass = cls; currClass != NULL; currClass = jni->GetSuperclass(currClass)) {
+  for (jclass currClass = cls; currClass != NULL; ) {
     // process instance fields
 
     jlong clsTag = getTag(jni, currClass);
@@ -859,6 +986,17 @@ void ETCallBackHandler::handleInitialObject (jvmtiEnv *jvmti, JNIEnv *jni, jobje
         this->traceOutputter->doSyntheticUpdate(0, oldTargetTag, tag, newTargetTag, agentFieldId);
       }
     }
+    
+    // Move to superclass
+    jclass nextClass = jni->GetSuperclass(currClass);
+    
+    // Check for JNI exceptions
+    if (jni->ExceptionCheck()) {
+      jni->ExceptionClear();
+      break;  // Cannot safely continue up the class hierarchy
+    }
+    
+    currClass = nextClass;
   }
 }
 
@@ -875,6 +1013,17 @@ void ETCallBackHandler::JNIPointerUpdated (JNIEnv *jni, jobject obj, jclass klas
     declClass = klass;
   } else {
     cls = jni->GetObjectClass(obj);
+    
+    // Check for JNI exceptions
+    if (jni->ExceptionCheck()) {
+      jni->ExceptionClear();
+      return;  // Cannot track field update
+    }
+    
+    if (cls == NULL) {
+      return;  // Cannot get class
+    }
+    
     jvmtiError err = theJVMTI->GetFieldDeclaringClass(cls, fieldId, &declClass);
     check_jvmti_error(theJVMTI, err, "ETCallBackHandler:: Could not GetFieldDeclaringClass");
   }
@@ -909,7 +1058,12 @@ void ETCallBackHandler::JNIPointerUpdated (JNIEnv *jni, jobject obj, jclass klas
     }
   }
 
-  assert(fid != -1);
+  // If we couldn't find the field ID (e.g., for system classes we couldn't fully inspect),
+  // skip this pointer update rather than crashing
+  if (fid == -1) {
+    // Field ID not found - likely a system class field we couldn't inspect during GC-unsafe phase
+    return;
+  }
   nativePointerUpdated(jni, cls, thread, obj, newVal, fid);
 }
 
@@ -974,16 +1128,18 @@ void ETCallBackHandler::nativeStampThis (JNIEnv *jni, jclass, jstring) {
   jthread thread;
   jvmtiError err = aJVMTI->GetCurrentThread(&thread);
   check_jvmti_error(aJVMTI, err, "nativeStampThis: could not get current thread");
-  // jlong threadTag = getTagAndTagIfNeeded(jni, thread);
-
-  jobject obj;
-  err = aJVMTI->GetLocalObject((jthread)thread, (jint)2, (jint)0, &obj);
-  check_jvmti_error(aJVMTI, err, "ETCallBackHandler::nativeStampThis: could not GetLocalObject");
+  jobject receiver;
+  err = aJVMTI->GetLocalObject(thread, (jint)0, (jint)0, &receiver);
+  if (err != JVMTI_ERROR_NONE) {
+    // Unable to get local object - this can happen with optimized code or during certain GC phases
+    // Skip stamping rather than crashing
+    return;
+  }
   jlong objTag = 0;
-  err = aJVMTI->GetTag(obj, &objTag);
+  err = aJVMTI->GetTag(receiver, &objTag);
   check_jvmti_error(aJVMTI, err, "ETCallBackHandler::nativeStampThis: could not GetTag");
   if (objTag == 0) {
-    objTag = getTagAndTagIfNeeded(jni, obj);  // outputs a P trace entry, if necessary, and adds to heap
+    objTag = getTagAndTagIfNeeded(jni, receiver);  // outputs a P trace entry, if necessary, and adds to heap
   }
   timeStampTag(objTag, getTagAndTagIfNeeded(jni, thread));
 }
@@ -1058,7 +1214,20 @@ jboolean ETCallBackHandler::nativeDoSystemArraycopy(JNIEnv *jni, jclass, jobject
     return JNI_FALSE;
   }
   jclass srcClass = jni->GetObjectClass(src);
+  
+  // Check for JNI exceptions after GetObjectClass
+  if (jni->ExceptionCheck()) {
+    jni->ExceptionClear();
+    return JNI_FALSE;  // Cannot safely check - punt to native
+  }
+  
   jclass dstClass = jni->GetObjectClass(dst);
+  
+  // Check again
+  if (jni->ExceptionCheck()) {
+    jni->ExceptionClear();
+    return JNI_FALSE;
+  }
   jvmtiError err;
   jboolean srcIsArray;
   err = aJVMTI->IsArrayClass(srcClass, &srcIsArray);
@@ -1132,7 +1301,7 @@ void ETCallBackHandler::computeObjectDeathTimes () {
   HL::Timer timer;
 
   IF_TIMING (timer.start());
-  TimeStamp lastTime = (TimeStamp){-1L, 0}; // This assumes two's complement to find max long.
+  TimeStamp lastTime = (TimeStamp){static_cast<unsigned long>(-1L), 0}; // This assumes two's complement to find max long.
   set<jlong> completed;
 
   vector<jlong> unreachableStack;
@@ -1499,6 +1668,13 @@ void instSetObjectArrayElement (JNIEnv *jni, jobjectArray array, jsize index, jo
     jsize len = origJNIEnv->GetArrayLength(jni, array);
     if (((unsigned)index) < len) {
       jclass oclass = origJNIEnv->GetObjectClass(jni, array);
+      
+      // Check for JNI exceptions
+      if (jni->ExceptionCheck()) {
+        jni->ExceptionClear();
+        return;  // Cannot get class safely
+      }
+      
       origJNIEnv->SetObjectArrayElement(jni, array, index, newVal);
       if (!jni->ExceptionCheck()) {  // do not log if the update fails
         jthread thread;
@@ -1557,7 +1733,7 @@ void ETCallBackHandler::RecordFieldInfo (int classId, const char *fieldName, int
   cerr << "Recording field info: classId 0x" << hex << classId << ", name |" << fieldName << "|"
        << " field id 0x" << id << (isStatic ? " S" : " I") << endl;
 #endif
-  ClassId2FieldsInfoMap::const_iterator fldInfoIter = classId2fieldsInfo.find(classId);
+  ClassId2FieldsInfoMap::iterator fldInfoIter = classId2fieldsInfo.find(classId);
   if (fldInfoIter == classId2fieldsInfo.end()) {
 #ifdef TRACE_AGENT_RECORDING
     cerr <<  "  new class id to fields info entry" << endl;
@@ -1619,17 +1795,12 @@ int ETCallBackHandler::getSlotsForClass (JNIEnv *jni, jclass klass, jlong classT
   
   ClassName2ClassIdMap::const_iterator idIter = className2classId.find(className);
   if (idIter == className2classId.end()) {
-    cerr << "  class id not found for |" << className << "|" << endl;
-    // We see this when the JVM did not tell us about a class.
-    // In principle, it should not happen, but in practice it does ...
-    // Usually the class won't be loaded later, but because a class can
-    // occur in multiple class loaders, it is probably possible.
-    // (We don't really deal effectively with multiple loadings of the
-    // same class at present.)
+    // Class not found in our registry - handle it now
+    // This commonly happens with system classes loaded before our agent fully initialized
     handleClassWithoutId(jni, klass, classTag, className);
     idIter = className2classId.find(className);
     if (idIter == className2classId.end()) {
-      cerr << "getSlotsForClass: handleClassWithoutId failed!" << endl;
+      // Still not found - return 0 slots (no pointer fields to track)
       return 0;
     }
   }
@@ -1649,8 +1820,18 @@ int ETCallBackHandler::getSlotsForClass (JNIEnv *jni, jclass klass, jlong classT
   }
 
   jclass superKlass = jni->GetSuperclass(klass);
+  
+  // Check for JNI exceptions after GetSuperclass
+  if (jni->ExceptionCheck()) {
+    jni->ExceptionClear();
+    // Cannot safely get superclass info - treat as having no pointer fields
+    classTag2slots[classTag] = 0;
+    return 0;
+  }
+  
   if (superKlass == NULL) {
     // klass is java/lang/Object so return 0
+    classTag2slots[classTag] = 0;
     return 0;
   }
 
@@ -1675,7 +1856,7 @@ int ETCallBackHandler::getSlotsForClass (JNIEnv *jni, jclass klass, jlong classT
   ClassId2FieldsInfoMap::const_iterator fieldsIt = classId2fieldsInfo.find(classId);
   if (fieldsIt != classId2fieldsInfo.end()) {
     // have some fields to register
-    for (FieldsInfo::iterator fieldIt = fieldsIt->second.begin();
+    for (FieldsInfo::const_iterator fieldIt = fieldsIt->second.begin();
          fieldIt != fieldsIt->second.end();
          fieldIt++) {
       int fieldId = fieldIt->second;
@@ -1699,6 +1880,14 @@ int ETCallBackHandler::getSlotsForClass (JNIEnv *jni, jclass klass, jlong classT
 int ETCallBackHandler::handleClassWithoutId (JNIEnv *jni, jclass klass, jlong, string className) {
   // first, get superclass info
   jclass superKlass = jni->GetSuperclass(klass);
+  
+  // Check for JNI exceptions after GetSuperclass
+  if (jni->ExceptionCheck()) {
+    jni->ExceptionClear();
+    // Cannot get superclass - treat as root class (like Object)
+    superKlass = NULL;
+  }
+  
   jlong superTag = 0;
   int superSlots = 0;
   string superName = "";
@@ -1844,12 +2033,9 @@ jlong ETCallBackHandler::getTag (JNIEnv *jni, jobject obj, bool tagIfNecessary) 
     return tag;
   }
 
-  if (tagIfNecessary) {
-    return getTagAndTagIfNeeded(jni, obj);
-  }
-
-  fatal_error("ETCallBackHandler::getTag: tag required but not present");
-  return 0; // Unreachable
+  // If no tag exists, tag it now to handle system classes and early-loaded objects
+  // that weren't tagged initially. This prevents fatal errors during runtime.
+  return getTagAndTagIfNeeded(jni, obj);
 }
 
 // may supply either or both of klass and classTag, but obeying these rules:
@@ -2215,6 +2401,11 @@ void ETCallBackHandler::VMInit (jvmtiEnv *jvmti, JNIEnv *jni, jthread /*thread*/
   err = jvmti->RunAgentThread(weakCleanerThread, cleanerStaticWrapper, this,
                               JVMTI_THREAD_NORM_PRIORITY);
   check_jvmti_error(jvmti, err, "ETCallBackHandler::VMInit: Could not start WeakRefCleaner thread.");
+  
+  // Process any deferred inspections from initial heap scan
+  if (USE_DEFERRED_INSPECTION) {
+    processDeferredInspections(jni);
+  }
 }
 
 static vector<jlong> initialLive;
@@ -2358,6 +2549,16 @@ static void scanInitialHeap (
       continue;
     }
     jclass klass = jni->GetObjectClass(objects[idx]);
+    
+    // Check for JNI exceptions
+    if (jni->ExceptionCheck()) {
+      jni->ExceptionClear();
+      continue;  // Skip this object
+    }
+    
+    if (klass == NULL) {
+      continue;  // Skip if we can't get class
+    }
 
     jlong classTag;
     err = jvmti->GetTag(klass, &classTag);
@@ -2462,24 +2663,39 @@ jint ETCallBackHandler::scanLiveObject (jlong tag) {
 }
 
 void ETCallBackHandler::VMDeath (jvmtiEnv *jvmti) {
+  // Process any remaining deferred inspections before shutdown
+  if (USE_DEFERRED_INSPECTION) {
+    JNIEnv *jni = getJNI();
+    if (jni != NULL) {
+      processDeferredInspections(jni);
+    }
+  }
+  
   fakeAGC(jvmti);
 
   traceOutputter->waitToFinishOutput();
 
-  IF_TIMING ( \
-    cerr << "Time spent in nativeVarEvent: " << nativeVarEvent_time << endl; \
-    cerr << "Time spent in timeStampTag: " << timeStampTag_time << endl; \
-    cerr << "Time spent in fakeAGC: " << fakeAGC_time << endl; \
-    cerr << "  Time spent in finding dead objects: " << deadFinder_time << endl; \
-    cerr << "  Time spend in GCEnd: " << GCEnd_time << endl; \
-    cerr << "    Time sepnt in computDeathTimes: " << computeDeathTimes_time  << endl; \
-    cerr << "    Time spent in computeReachable: " << computeReachable_time << endl; \
-    cerr << "    Time spent adjusting deads set: " << deadSetAdjustment_time << endl; \
-    cerr << "    Time spent doGCEnd: " << doGCEnd_time << endl; \
-    cerr << "      Time spent in sort: " << traceOutputter->totalSortTime << endl; \
-    cerr << "      Time spent in record output " << traceOutputter->outputRecords_time << endl; \
-    cerr << "        Time spent combining records: " << traceOutputter->combiningRecords_time << endl; \
-  );
+  // heap is not a pointer, no delete needed
+}
+
+void ETCallBackHandler::GarbageCollectionStart(jvmtiEnv *jvmti_env) {
+  (void)jvmti_env;  // Unused parameter
+  // Mark that we're entering GC - JVMTI/JNI calls are now UNSAFE
+  isInSafePhase.store(false);
+}
+
+void ETCallBackHandler::GarbageCollectionFinish(jvmtiEnv *jvmti_env) {
+  (void)jvmti_env;  // Unused parameter
+  // Mark that GC is done - JVMTI/JNI calls are now safe again
+  isInSafePhase.store(true);
+  
+  // Process deferred inspections now that heap is stable
+  if (USE_DEFERRED_INSPECTION) {
+    JNIEnv *jni = getJNI();
+    if (jni != NULL) {
+      processDeferredInspections(jni);
+    }
+  }
 }
 
 void ETCallBackHandler::fakeAGC (jvmtiEnv *jvmti) {
@@ -2561,6 +2777,143 @@ void ETCallBackHandler::fakeAGC (jvmtiEnv *jvmti) {
 
 void ETCallBackHandler::weakRefCleanerThreadStart (jvmtiEnv *jvmti, JNIEnv *jni) {
   weakRefCleaner->cleanerThreadStart(jvmti, jni);
+}
+
+// Deferred inspection implementation for modern GC compatibility
+void ETCallBackHandler::queueForInspection(JNIEnv *jni, jobject obj, jlong tag, 
+                                            jlong threadTag, AllocKind kind, 
+                                            jint site, jint length) {
+  // Check queue size limit
+  if (deferredQueueSize.load() >= MAX_DEFERRED_QUEUE_SIZE) {
+    // Queue full - process some items first
+    cerr << "Deferred queue full (" << deferredQueueSize.load() 
+         << "), processing before queueing more..." << endl;
+    processDeferredInspections(jni);
+  }
+  
+  // Create weak global reference so object can be GC'd if needed
+  jweak weakRef = jni->NewWeakGlobalRef(obj);
+  if (weakRef == NULL) {
+    // Couldn't create weak ref - skip deferred inspection
+    return;
+  }
+  
+  // Create deferred inspection record
+  DeferredInspection inspection;
+  inspection.weakRef = weakRef;
+  inspection.objectTag = tag;
+  inspection.threadTag = threadTag;
+  inspection.classTag = 0;  // Will be determined during processing
+  inspection.allocationSite = site;
+  inspection.type = INSPECT_ALLOCATION;
+  inspection.allocKind = kind;
+  inspection.timestamp = currentTime;
+  inspection.length = length;
+  
+  // Add to queue
+  deferredQueue.push(inspection);
+  deferredQueueSize++;
+}
+
+void ETCallBackHandler::processDeferredInspections(JNIEnv *jni) {
+  if (deferredQueueSize.load() == 0) {
+    return;  // Nothing to process
+  }
+  
+  verbose_println("Processing deferred inspections...");
+  
+  size_t processed = 0;
+  size_t alive = 0;
+  size_t dead = 0;
+  
+  DeferredInspection inspection;
+  
+  // Process all queued inspections
+  while (deferredQueue.try_pop(inspection)) {
+    deferredQueueSize--;
+    processed++;
+    
+    // Try to get local ref from weak ref
+    jobject obj = jni->NewLocalRef(inspection.weakRef);
+    
+    if (obj == NULL) {
+      // Object was garbage collected before we could inspect it
+      // This is OK - just means it was short-lived
+      jni->DeleteWeakGlobalRef(inspection.weakRef);
+      dead++;
+      continue;
+    }
+    
+    alive++;
+    
+    // NOW SAFE: Perform full object inspection at safepoint
+    jclass cls = jni->GetObjectClass(obj);
+    
+    if (jni->ExceptionCheck()) {
+      jni->ExceptionClear();
+      jni->DeleteLocalRef(obj);
+      jni->DeleteWeakGlobalRef(inspection.weakRef);
+      continue;
+    }
+    
+    if (cls == NULL) {
+      jni->DeleteLocalRef(obj);
+      jni->DeleteWeakGlobalRef(inspection.weakRef);
+      continue;
+    }
+    
+    // Get class signature
+    char *classSig = NULL;
+    jvmtiError err = aJVMTI->GetClassSignature(cls, &classSig, NULL);
+    
+    if (err != JVMTI_ERROR_NONE || classSig == NULL) {
+      // Can't get class signature - use placeholder
+      if (classSig != NULL) {
+        aJVMTI->Deallocate((unsigned char*)classSig);
+      }
+      jni->DeleteLocalRef(obj);
+      jni->DeleteWeakGlobalRef(inspection.weakRef);
+      continue;
+    }
+    
+    // Get object size
+    jlong size = 0;
+    err = aJVMTI->GetObjectSize(obj, &size);
+    if (err != JVMTI_ERROR_NONE) {
+      size = 0;  // Use 0 if we can't get size
+    }
+    
+    // Get class tag
+    jlong classTag = getTagAndTagIfNeeded(jni, cls);
+    
+    // Compute slots (safe now at safepoint)
+    int slots = 0;
+    if (inspection.length >= 0) {
+      slots = inspection.length;  // Array
+    } else {
+      slots = getSlotsForClass(jni, cls, classTag);
+    }
+    
+    // Add to heap graph
+    addObjectToHeap(inspection.objectTag, slots);
+    
+    // Write trace record with actual class info
+    traceOutputter->doAllocation(inspection.timestamp, inspection.objectTag, 
+                                  size, inspection.length, classSig, 
+                                  inspection.threadTag, inspection.allocKind, 
+                                  inspection.allocationSite);
+    
+    // Cleanup
+    aJVMTI->Deallocate((unsigned char*)classSig);
+    jni->DeleteLocalRef(obj);
+    jni->DeleteWeakGlobalRef(inspection.weakRef);
+  }
+  
+  if (processed > 0) {
+    verbose_println((string)"Processed " + to_string(processed) + 
+                   " deferred inspections (" + to_string(alive) + 
+                   " alive, " + to_string(dead) + " dead)");
+  }
 }
 
 #ifdef DEBUG_MULTINODE

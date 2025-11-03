@@ -4,13 +4,14 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.commons.*;
 import java.util.HashMap;
 import java.util.Map;
+import static org.objectweb.asm.Opcodes.ASM9;
 
-public class ETInlinerAdapter extends ClassAdapter {
+public class ETInlinerAdapter extends ClassVisitor {
 	
   public final Map<String,Integer> methodMaxLocals = new HashMap<String,Integer>();
 
   public ETInlinerAdapter (ClassVisitor cv) {
-    super(cv);
+    super(ASM9, cv);
   }
 	
   @Override
@@ -24,7 +25,10 @@ public class ETInlinerAdapter extends ClassAdapter {
                                     String signature, String[] exceptions) {
     MethodVisitor writer = super.visitMethod(access, name, desc, signature, exceptions);
     final String key = name + desc;
-    return new JSRInlinerAdapter(writer, access, name, desc, signature, exceptions) {
+    // JSRInlinerAdapter is no longer needed for Java 6+ (JSR/RET instructions are obsolete)
+    // We wrap the MethodVisitor to track maxLocals
+    return new MethodVisitor(ASM9, writer) {
+        @Override
         public void visitMaxs (int maxStack, int maxLocals) {
           methodMaxLocals.put(key, maxLocals);
           super.visitMaxs(maxStack, maxLocals);

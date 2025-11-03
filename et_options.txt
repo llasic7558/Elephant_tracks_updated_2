@@ -1,0 +1,6 @@
+classPath=/Users/luka/Desktop/Honors_Thesis/elephantTracks:/Users/luka/Desktop/Honors_Thesis/elephantTracks/elephantTracksRewriter.jar:/Users/luka/Desktop/Honors_Thesis/asm-9.9.jar:/Users/luka/Desktop/Honors_Thesis/asm-commons-9.9.jar:/Users/luka/Desktop/Honors_Thesis/asm-util-9.9.jar
+javaPath=/Library/Java/JavaVirtualMachines/adoptopenjdk-16.jdk/Contents/Home/bin/java
+classReWriter=classReWriter.ClassReWriter
+namesFile=test.names
+traceFile=test.trace
+bufferSize=10000

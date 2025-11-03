@@ -6,10 +6,12 @@
 #include <map>
 #include <string>
 #include <vector>
+#include <atomic>
+#include <functional>
 
 #include "jvmti.h"
-#include "tbb/atomic.h"
 #include "tbb/concurrent_unordered_map.h"
+#include "tbb/concurrent_queue.h"
 
 #include "main.h"
 #include "HashGraph.h"
@@ -26,6 +28,49 @@
 using namespace tbb;
 using namespace std;
 
+// Deferred inspection types for modern GC compatibility
+enum InspectionType {
+  INSPECT_ALLOCATION,      // New object needs full inspection
+  INSPECT_FIELD_UPDATE,    // Field update deferred
+  INSPECT_TAG_NEEDED       // Object tagged, needs class info
+};
+
+// Structure for deferred object inspection
+struct DeferredInspection {
+  jweak weakRef;           // Weak global ref (object may die before processing)
+  jlong objectTag;         // Already assigned tag
+  jlong threadTag;         // Thread that triggered inspection
+  jlong classTag;          // Class tag if known (0 if not)
+  jint allocationSite;     // Allocation site ID
+  InspectionType type;     // Type of inspection needed
+  AllocKind allocKind;     // Allocation kind
+  jlong timestamp;         // When queued
+  jint length;             // Array length (-1 for non-arrays)
+};
+
+// Custom hash functions for std::pair types used as map keys
+namespace std {
+  template<typename T1, typename T2>
+  struct hash<pair<T1, T2>> {
+    size_t operator()(const pair<T1, T2>& p) const {
+      auto h1 = hash<T1>{}(p.first);
+      auto h2 = hash<T2>{}(p.second);
+      // Simple hash combination
+      return h1 ^ (h2 << 1);
+    }
+  };
+  
+  // Specialization for pair with pointer second element
+  template<typename T1, typename T2>
+  struct hash<pair<T1, T2*>> {
+    size_t operator()(const pair<T1, T2*>& p) const {
+      auto h1 = hash<T1>{}(p.first);
+      auto h2 = hash<T2*>{}(p.second);
+      return h1 ^ (h2 << 1);
+    }
+  };
+}
+
 class WeakRefCleaner;
 class FlatTraceOutputter;
 
@@ -33,6 +78,7 @@ class ETCallBackHandler {
 
 public:
   ETCallBackHandler (jvmtiEnv *jvmti, JavaVM* vm,  FlatTraceOutputter* traceOutputter);
+  ~ETCallBackHandler ();
 
   void nativeNewObj (JNIEnv *env,
                      jclass klass,
@@ -227,21 +273,25 @@ public:
   void GCStart (jvmtiEnv *jvmti);
 
   void GCEnd (jvmtiEnv *jvmti);
+  
+  void fakeAGC (jvmtiEnv *jvmti);
 
   // Sometimes we need to do JNI calls that are not intercepted by the agent.
   jniNativeInterface* getUninstrumentedJNI ();
 
   void shadowGCEnd (jvmtiEnv *jvmti);
 
-  void VMInit (jvmtiEnv *jvmti,
-               JNIEnv *jni,
-               jthread thread);
-
-  void VMDeath (jvmtiEnv *jvmti);
-
-  void fakeAGC (jvmtiEnv *jvmti);
-
-  ~ETCallBackHandler ();
+  void VMInit (jvmtiEnv *jvmti_env, JNIEnv* jni_env, jthread thread);
+  void VMStart (jvmtiEnv *jvmti_env, JNIEnv* jni_env);
+  void VMDeath (jvmtiEnv *jvmti_env);
+  void VMAlloc (jvmtiEnv *jvmti_env, JNIEnv* jni_env, jthread thread, jobject object, jclass object_klass, jlong size);
+  void GarbageCollectionStart (jvmtiEnv *jvmti_env);
+  void GarbageCollectionFinish (jvmtiEnv *jvmti_env);
+  
+  // Deferred inspection for modern GC compatibility
+  void processDeferredInspections (JNIEnv *jni);
+  void queueForInspection (JNIEnv *jni, jobject obj, jlong tag, jlong threadTag, 
+                           AllocKind kind, jint site, jint length);
 
   void RecordClassInfo (int classId,
                         const char *className,
@@ -482,6 +532,12 @@ private:
   jrawMonitorID tagLock;
   jrawMonitorID countsLock;
   jrawMonitorID weakRefMon;
+  
+  // Deferred inspection queue for modern GC compatibility
+  tbb::concurrent_queue<DeferredInspection> deferredQueue;
+  atomic<size_t> deferredQueueSize;
+  static const size_t MAX_DEFERRED_QUEUE_SIZE = 100000;
+  
 #ifdef DEBUG_MULTINODE
   vector<jlong> multiNodes;
   bool isMultiNode (jlong);

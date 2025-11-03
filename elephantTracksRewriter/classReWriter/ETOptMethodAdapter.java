@@ -8,8 +8,9 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.Vector;
+import static org.objectweb.asm.Opcodes.ASM9;
 
-public class ETOptMethodAdapter extends MethodAdapter implements Opcodes {
+public class ETOptMethodAdapter extends MethodVisitor implements Opcodes {
 	
   // private static final boolean wrapAll = true;
   // private static int wrapOnly = 184; // 184
@@ -286,7 +287,7 @@ public class ETOptMethodAdapter extends MethodAdapter implements Opcodes {
                              String name, String desc, MethodVisitor mv,
                              Set<String> expFlags, PrintStream nameStream,
                              int methodMaxLocals, ETAdapter classAdapter) {
-    super(mv);
+    super(ASM9, mv);
     // super(mv, access, name, desc);
     this.classAdapter = classAdapter;
     this.className    = className;
@@ -409,7 +410,7 @@ public class ETOptMethodAdapter extends MethodAdapter implements Opcodes {
       // Stack is ...,o
       super.visitVarInsn(ALOAD, 0);
       // Stack is ...,o,o
-      super.visitMethodInsn(INVOKESTATIC, "ElephantTracks", "newobj", "(Ljava/lang/Object;)V");
+      super.visitMethodInsn(INVOKESTATIC, "ElephantTracks", "newobj", "(Ljava/lang/Object;)V", false);
       // Stack is ...,o
     }
 
@@ -1219,7 +1220,7 @@ public class ETOptMethodAdapter extends MethodAdapter implements Opcodes {
   }
 
   @Override
-  public void visitMethodInsn (int opcode, String owner, String name, String desc) {
+  public void visitMethodInsn (int opcode, String owner, String name, String desc, boolean isInterface) {
     checkFirstInsn();
 
     // System.err.println("MethodInsn opcode=" + opcode + " callee=" + owner +
@@ -1264,7 +1265,7 @@ public class ETOptMethodAdapter extends MethodAdapter implements Opcodes {
     }
 
     doCounts(opcode);
-    super.visitMethodInsn(opcode, owner, name, desc);
+    super.visitMethodInsn(opcode, owner, name, desc, isInterface);
 
     if (opcode == INVOKESPECIAL && stack.top() < 0 && name.equals("<init>")) {
       // found an initializer call!
@@ -1595,7 +1596,7 @@ public class ETOptMethodAdapter extends MethodAdapter implements Opcodes {
       etSig += "Ljava/lang/Object;";
     }
     etSig += ")V";
-    mv.visitMethodInsn(INVOKESTATIC, "ElephantTracks", etMethod, etSig);
+    mv.visitMethodInsn(INVOKESTATIC, "ElephantTracks", etMethod, etSig, false);
   }
 
   @Override

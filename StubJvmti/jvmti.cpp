@@ -70,7 +70,7 @@ jvmtiError jvmtiEnv::RawMonitorExit(jrawMonitorID id) {
 jvmtiError jvmtiEnv::RawMonitorWait(jrawMonitorID monitor_id, int time) {
   cerr << "jvmtiEnv::RawMonitorWait: " << monitor_id << endl;
   Monitor* monitor = monitors[monitor_id];
-  tbb::atomic<bool> notification;
+  std::atomic<bool> notification;
 
   thread::id thread_id = this_thread::get_id();
   //Tell the monitor to notify us by setting this bool.

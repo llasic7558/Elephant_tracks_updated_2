@@ -9,8 +9,9 @@ import java.util.Map;
 import java.util.Set;
 import classReWriter.ClassReWriter.SendKind;
 import static classReWriter.ClassReWriter.SendKind.*;
+import static org.objectweb.asm.Opcodes.ASM9;
 
-public class ETAdapter extends ClassAdapter implements Opcodes {
+public class ETAdapter extends ClassVisitor implements Opcodes {
 	
   /**
    * the ASM name for this class, such as "java/lang/String"
@@ -178,7 +179,7 @@ public class ETAdapter extends ClassAdapter implements Opcodes {
                     DataOutputStream dataOut,
                     boolean selective,
 		     Map<String,Integer> methodMaxLocals) {
-    super(cv);
+    super(ASM9, cv);
     this.nameStream      = nameStream;
     this.dataOut         = dataOut;
     this.expFlags        = prepareXFlags(xFlags);

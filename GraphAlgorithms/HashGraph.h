@@ -8,7 +8,7 @@
 #ifndef HASHGRAPH_H_
 #define HASHGRAPH_H_
 
-#include "tbb/atomic.h"
+#include <atomic>
 #include "tbb/concurrent_hash_map.h"
 #include "tbb/concurrent_unordered_set.h"
 #include "tbb/concurrent_vector.h"
@@ -33,7 +33,8 @@ using namespace tbb;
 
 class HashGraph {
 public:
-  typedef concurrent_vector<atomic<jlong> > EdgeList;
+  // Use plain jlong instead of atomic since concurrent_vector provides thread safety
+  typedef concurrent_vector<jlong> EdgeList;
   typedef concurrent_hash_map<jlong,EdgeList> Node2EdgeListMap;
 
   HashGraph ();

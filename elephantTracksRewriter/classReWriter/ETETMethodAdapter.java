@@ -2,14 +2,15 @@ package classReWriter;
 
 import org.objectweb.asm.*;
 import java.io.*;
+import static org.objectweb.asm.Opcodes.ASM9;
 
-public class ETETMethodAdapter extends MethodAdapter implements Opcodes {
+public class ETETMethodAdapter extends MethodVisitor implements Opcodes {
 	
   private final String methodName;
 
   public ETETMethodAdapter (int access, String className, String name, String desc,
                             MethodVisitor mv, PrintStream nameStream) {
-    super(mv);
+    super(ASM9, mv);
 
     String instance = ((access & ACC_STATIC) == 0 ? "I" : "S");
 
@@ -76,9 +77,9 @@ public class ETETMethodAdapter extends MethodAdapter implements Opcodes {
   }
 
   @Override
-  public void visitMethodInsn(int opcode, String owner, String name, String desc){
+  public void visitMethodInsn(int opcode, String owner, String name, String desc, boolean isInterface){
     name = mappedName(owner, name, desc, methodName);
-    super.visitMethodInsn(opcode, owner, name, desc);
+    super.visitMethodInsn(opcode, owner, name, desc, isInterface);
   }
 
 }

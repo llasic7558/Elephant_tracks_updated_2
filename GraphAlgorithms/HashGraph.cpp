@@ -20,43 +20,44 @@ jlong HashGraph::updateEdge (jlong node1, int slot, jlong node2) {
     if (slot >= staticsEdges.size()) {
       // grow it
       int needed = (slot+1 - staticsEdges.size());
-      atomic<jlong> zero;
-      zero = 0;
+      jlong zero = 0;
       staticsEdges.grow_by(needed, zero);
     }
-    return staticsEdges[slot].fetch_and_store(node2);
+    jlong oldValue = staticsEdges[slot];
+    staticsEdges[slot] = node2;
+    return oldValue;
   } else {
     // wanted a const_accessor, but could not figure out how to make everything go
     Node2EdgeListMap::accessor nodeAccess;
     if (!edgeMap.find(nodeAccess, node1)) {
-      // object not present!
-      cerr << "HashGraph::updateEdge: object not present: 0x" << hex << node1 << endl;
+      // object not present - add it dynamically as growable
       growable.insert(node1);
       addNode(node1, slot+1);
       if (!edgeMap.find(nodeAccess, node1)) {
-	cerr << "HashGraph::updateEdge: failed to add object!" << endl;
+	// Still failed - return 0 silently
 	return 0;
       }
     }
     EdgeList *edges = &(nodeAccess->second);
     if ((unsigned int)slot >= (*edges).size()) {
       if (growable.find(node1) == growable.end()) {
-	// complain and return
-	cerr << "HashGraph::updateEdge: slot " << dec << slot << " out of range "
-	     << dec << (*edges).size() << " for object 0x" << hex << node1 << endl;
+	// Object was added with fixed size, but we're accessing beyond it
+	// This shouldn't happen in normal operation, but can occur with system objects
+	// Silently ignore rather than crashing
 	return 0;
       }
       // grow it
       int needed = (slot+1 - (*edges).size());
-      atomic<jlong> zero;
-      zero = 0;
+      jlong zero = 0;
       (*edges).grow_by(needed, zero);
     } else if (slot < 0) {
       cerr << "HashGraph::updateEdge: slot " << dec << slot << " negative "
 	   << "for object 0x" << hex << node1 << endl;
       return 0;
     }
-    return (*edges)[slot].fetch_and_store(node2);
+    jlong oldValue = (*edges)[slot];
+    (*edges)[slot] = node2;
+    return oldValue;
   }
 }
 

@@ -4,8 +4,8 @@
 #include <map>
 #include <vector>
 #include <string>
+#include <atomic>
 #include "jni.h"
-#include "tbb/atomic.h"
 #include "Record.h"
 
 using namespace std;

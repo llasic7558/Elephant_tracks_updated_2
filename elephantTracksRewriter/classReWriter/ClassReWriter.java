@@ -16,6 +16,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import static classReWriter.ETAdapter.*;
+import static org.objectweb.asm.Opcodes.ASM9;
 
 public class ClassReWriter implements Opcodes /* for -l output */ {
 
@@ -400,7 +401,7 @@ public class ClassReWriter implements Opcodes /* for -l output */ {
 
     className = null;  // insure that code below sets this
     ClassReader ocr = new ClassReader(originalClassBytes);
-    ClassVisitor getInfoVisitor = new EmptyVisitor() {
+    ClassVisitor getInfoVisitor = new ClassVisitor(ASM9) {
         @Override
         public void visit (int version, int access, String name,
                            String signature, String superName, String[] interfaces) {
